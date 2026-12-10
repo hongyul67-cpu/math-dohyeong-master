@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>직선·원 식과 그래프 대조표</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f5f8;color:#172e40;font:16px/1.55 "맑은 고딕",sans-serif}main{max-width:840px;padding:16px;margin:auto}
+header,section{background:white;border:1px solid #bfd0dc;border-radius:12px;padding:clamp(15px,3vw,28px);margin:12px 0}h1,h2,h3{margin:.25em 0 .55em;line-height:1.35}p{margin:.65em 0}
+a{color:#075577}button,input,select,textarea{font:inherit;color:inherit}button,nav a{border:1px solid #8aabba;background:#f0f7fb;border-radius:6px;color:#065678;padding:7px 11px;cursor:pointer}button:disabled{opacity:.45}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #155774;outline-offset:2px}
+nav,.row,.points{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.slide{background:#eef5f8;border-left:4px solid #2f7882;padding:16px;margin-bottom:10px}.points button[aria-pressed=true],.save{background:#155c71;color:white}
+figure{margin:10px 0}figure svg{background:white;display:block;width:min(100%,410px);height:auto;margin:auto}figcaption{text-align:center;font-size:.94em}.readout{padding:6px 0;font-weight:650}
+table{border-collapse:collapse;width:100%;margin:8px 0}td,th{padding:7px;border:1px solid #99aeb9;text-align:left}fieldset{border:1px solid #afc2cd;border-radius:8px;margin:14px 0;padding:12px;min-width:0}legend{font-weight:700}label{display:block;margin:6px 0}select,input,textarea{display:block;max-width:100%;padding:5px;border:1px solid #899eaa;border-radius:4px}.row>label{flex:1 1 108px;min-width:0}.row input{width:100%}textarea{width:100%;min-height:52px}
+@page{size:A4 portrait;margin:15mm}
+@media print{body{background:white;font-size:10.5pt;color:#152735}main{max-width:none;padding:0}main>:not(#worksheet),#worksheet button{display:none}#worksheet{background:white;border:0;margin:0;padding:0}#worksheet figure svg{width:78mm}#worksheet td{height:9mm}.write{border-bottom:1px solid #81949e;min-height:11mm}}
+</style></head><body><main>
+<header><a href="index.html">도형의 방정식 홈</a><h1>직선·원 식과 그래프 대조표</h1><p>5~7차시 · 검사대의 직선 이송 경로와 원형 검사선 위에 놓인 점을 판별합니다.</p><nav><a href="#slides">설명 슬라이드</a><a href="#worksheet">인쇄 학습지</a><a href="#assignment">파일 과제</a></nav></header>
+<section id="slides"><h2>설명 슬라이드</h2><div class="slide" aria-live="polite"><h3 id="heading"></h3><p id="bodyText"></p><p id="question"></p></div><div class="row"><button id="prev">이전 장</button><span id="position"></span><button id="next">다음 장</button></div></section>
+<section id="worksheet"><h2>검사대의 직선 경로와 원형 검사선</h2><p>반 __________　번호 ______　이름 ______________</p><figure id="paper"></figure>
+<p class="write">5차시 · 직선식과 근거가 되는 두 눈금점</p><p class="write">6차시 · 원의 중심, 반지름, 원의 식</p>
+<p>7차시 · 점의 위치를 보고 아래 표를 채우세요.</p><table><thead><tr><th>점</th><th>좌표</th><th>직선 위인가?</th><th>원 위인가?</th></tr></thead><tbody><tr><th>A</th><td></td><td></td><td></td></tr><tr><th>B</th><td></td><td></td><td></td></tr><tr><th>D</th><td></td><td></td><td></td></tr></tbody></table>
+<p class="write">한 점을 골라 좌표를 두 식에 대입한 결과와 판단을 쓰세요.</p><button id="printSheet">빈 학습지 A4 인쇄</button></section>
+<section id="assignment"><h2>파일 과제 · 검사점 판독</h2><p>실선은 직선 이송 경로, 파선은 원형 검사선입니다. 원 위의 점은 중심으로부터의 거리가 반지름과 같습니다.</p><figure id="drawing"></figure>
+<div class="points" aria-label="점의 좌표 읽기"><button type="button" data-point="A">점 A 읽기</button><button type="button" data-point="B">점 B 읽기</button><button type="button" data-point="D">점 D 읽기</button></div><p id="readout" class="readout" role="status">점을 선택해 눈금에서 읽은 좌표와 대조하세요.</p>
+<form id="answers"><fieldset><legend>5차시 · 직선</legend><label>실선에 맞는 식<select required name="line"><option value="">선택</option><option>y = x − 1</option><option>y = x + 1</option><option>y = −x + 1</option></select></label><label>직선 위의 두 눈금점과 식을 고른 근거<textarea required maxlength="450" name="lineEvidence"></textarea></label></fieldset>
+<fieldset><legend>6차시 · 원</legend><label>파선에 맞는 식<select required name="circle"><option value="">선택</option><option>(x − 1)² + y² = 4</option><option>(x + 1)² + y² = 4</option><option>(x − 1)² + y² = 2</option></select></label><label>중심과 반지름을 격자에서 어떻게 읽었나요?<textarea required maxlength="450" name="circleEvidence"></textarea></label></fieldset>
+<fieldset><legend>7차시 · 세 점 판독</legend><p>각 점이 어느 도형 위에 있는지 고르세요.</p><div id="cases" class="row"></div><label>검산할 점<select name="testPoint" required><option value="">선택</option><option>A</option><option>B</option><option>D</option></select></label><label>고른 점의 좌표를 두 식에 대입한 결과와 판단<textarea required maxlength="600" name="verify"></textarea></label></fieldset>
+<fieldset><legend>학생 정보</legend><div class="row"><label>반<input required name="cls" maxlength="40"></label><label>번호<input required name="num" maxlength="20"></label><label>이름<input required name="student" maxlength="40"></label></div></fieldset>
+<button class="save" type="submit">답안 파일 내려받기</button><p id="status" role="status"></p></form><p>내려받은 파일을 선생님이 안내한 곳에 전달하세요.</p><a href="midpoint-sheet.html">이전 3~4차시 · 중점 이동</a></section>
+</main><script>
+'use strict';
+const byId=id=>document.getElementById(id);
+const deck=[
+ ['5차시 · 직선의 기울기와 절편','직선 y = ax + b에서 x가 1만큼 늘 때 y는 a만큼 변합니다. y축과 만나는 점은 (0, b)입니다.','(0, 2)와 (1, 4)를 지나는 직선은 y = 2x + 2입니다. 두 점을 각각 대입해 양변이 같은지 확인하세요.'],
+ ['6차시 · 원의 중심과 반지름','중심 (a, b)에서 거리 r만큼 떨어진 점 (x, y)는 (x − a)² + (y − b)² = r²을 만족합니다.','예를 들어 중심이 (−2, 1)이고 반지름이 3인 원은 (x + 2)² + (y − 1)² = 9입니다. 안쪽 점도 이 등식을 만족할까요?'],
+ ['7차시 · 눈으로 본 위치를 식에 대입하기','예제 직선 y = 2x + 2와 예제 원 (x + 2)² + (y − 1)² = 9에 점 (1, 1)을 대입합니다. 직선은 1 ≠ 4, 원은 9 = 9이므로 이 점은 원 위에만 있습니다.','같은 점이어도 두 식의 판정은 다를 수 있습니다. 두 식을 모두 만족하는 점은 그래프의 어디에 있을까요?'],
+ ['7차시 · 대조표 작성','학습지의 새 그래프에서 직선의 눈금점 두 개, 원의 중심과 가장자리 점을 찾으세요. 세 검사점의 위치를 먼저 판단한 뒤 한 점을 골라 두 식으로 검산하세요.','그림에서 선들이 겹쳐 보이면 어떤 계산이 두 도형의 공통점인지 확인해 줄까요?']
+];
+let slide=0;
+function renderSlide(){
+ const [title,text,prompt]=deck[slide];byId('heading').textContent=title;byId('bodyText').textContent=text;byId('question').textContent=prompt;
+ byId('position').textContent=(slide+1)+' / '+deck.length;byId('prev').disabled=slide===0;byId('next').disabled=slide===deck.length-1;
+}
+byId('prev').onclick=()=>{slide--;renderSlide()};byId('next').onclick=()=>{slide++;renderSlide()};renderSlide();
+const points={A:[-1,0],B:[2,3],D:[1,-2]};
+const px=x=>168+32*x,py=y=>154-32*y;
+function draw(host){
+ let shapes='<rect width="336" height="288" fill="white"/>';
+ for(let x=-4;x<=4;x++){
+   shapes+='<path d="M'+px(x)+' 26V250" stroke="'+(x===0?'#364a5a':'#cfdae1')+'"/><text x="'+px(x)+'" y="267" text-anchor="middle">'+x+'</text>';
+ }
+ for(let y=-3;y<=4;y++){
+   shapes+='<path d="M40 '+py(y)+'H296" stroke="'+(y===0?'#364a5a':'#cfdae1')+'"/><text x="30" y="'+(py(y)+4)+'" text-anchor="end">'+y+'</text>';
+ }
+ shapes+='<text x="309" y="158">x</text><text x="163" y="18">y</text><path d="M40 250 L264 26" fill="none" stroke="#13576b" stroke-width="3"/><circle cx="200" cy="154" r="64" fill="none" stroke="#984924" stroke-width="3" stroke-dasharray="7 4"/>';
+ for(const [label,[x,y]] of Object.entries(points)){
+   shapes+='<g data-dot="'+label+'"><circle cx="'+px(x)+'" cy="'+py(y)+'" r="4.5" fill="#162b37"/><text x="'+(px(x)+8)+'" y="'+(py(y)-8)+'" font-weight="bold" style="paint-order:stroke;stroke:white;stroke-width:3">'+label+'</text></g>';
+ }
+ host.innerHTML='<svg viewBox="0 0 336 288" role="img" aria-label="검사대 좌표평면. 실선은 (0, 1)과 (1, 2)를 지나고 파선의 양 끝은 (−1, 0)과 (3, 0)입니다. A (−1, 0), B (2, 3), D (1, −2)." font-family="sans-serif" font-size="13">'+shapes+'</svg><figcaption>한 눈금 1 · 실선은 이송 경로, 파선은 원형 검사선</figcaption>';
+}
+draw(byId('paper'));draw(byId('drawing'));
+const form=byId('answers');
+for(const label of Object.keys(points)){
+ const field=document.createElement('label');field.textContent='점 '+label;
+ const select=document.createElement('select');select.name=label;select.required=true;
+ for(const value of ['','직선 위에만','원 위에만','두 도형 위에 모두','두 도형 모두 벗어남'])select.add(new Option(value||'선택',value));
+ field.append(select);byId('cases').append(field);
+}
+for(const button of document.querySelectorAll('[data-point]')){
+ button.setAttribute('aria-pressed','false');
+ button.onclick=()=>{
+   const point=button.dataset.point;byId('readout').textContent=point+'의 좌표 ('+points[point].join(', ')+')';
+   for(const choice of document.querySelectorAll('[data-point]'))choice.setAttribute('aria-pressed',choice===button);
+   for(const dot of byId('drawing').querySelectorAll('[data-dot] circle'))dot.setAttribute('r',dot.parentNode.dataset.dot===point?'7':'4.5');
+ };
+}
+byId('printSheet').onclick=()=>window.print();
+let last='',id='';
+form.onsubmit=event=>{
+ event.preventDefault();
+ for(const field of form.querySelectorAll('[required]')){if(!field.value.trim()){field.focus();byId('status').textContent='내용을 입력하세요.';return}}
+ const value=n=>form.elements[n].value.trim();
+ const answer={type:'practice-answer-v1',tool:'graphcheck',task:'직선·원 식과 그래프 대조표',cls:value('cls'),num:value('num'),name:value('student'),
+ answers:['직선식 · '+value('line')+' / 두 눈금점과 근거 · '+value('lineEvidence'),'원의 식 · '+value('circle')+' / 중심·반지름과 근거 · '+value('circleEvidence'),
+ Object.entries(points).map(([label,coords])=>label+' ('+coords.join(', ')+') · '+value(label)).join(' / '),'점 '+value('testPoint')+' 대입과 판단 · '+value('verify')]};
+ const signature=JSON.stringify(answer);if(signature!==last){id=crypto.randomUUID();last=signature}answer.id=id;
+ const url=URL.createObjectURL(new Blob([JSON.stringify(answer,null,2)],{type:'application/json'}));
+ const link=document.createElement('a');link.href=url;link.download=('직선원대조_'+answer.cls+'_'+answer.num+'_'+answer.name).replace(/[<>:"/\\|?*]/g,'_')+'.json';
+ document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);byId('status').textContent='답안 파일을 내려받았습니다.';
+};
+</script></body></html>
