@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>좌표와 두 점 사이 거리 · 도형의 방정식</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f5f8;color:#172e40;font:16px/1.55 "맑은 고딕",sans-serif}
+main{max-width:840px;margin:auto;padding:16px}header,section{background:white;border:1px solid #c6d5df;border-radius:12px;padding:clamp(16px,3vw,28px);margin:12px 0}
+h1,h2,h3{line-height:1.3;margin:.3em 0 .65em}p{margin:.7em 0}a{color:#075577}nav,.actions,.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+nav a,button{font:inherit;color:#075577;border-radius:6px;padding:7px 11px;background:#f4fafc;border:1px solid #83a5b7;cursor:pointer}button:disabled{opacity:.5;cursor:default}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #075577;outline-offset:2px}
+.slide{padding:16px;border-left:4px solid #24748b;background:#f0f7fa;margin-bottom:12px}.slide p:last-child{margin-bottom:0}
+.task{background:#ecf4f5;border-left:4px solid #376f74;padding:10px 14px}
+fieldset{border:1px solid #adc2cc;border-radius:8px;margin:15px 0;padding:12px;min-width:0}legend{font-weight:bold}label{display:block}
+input,textarea{color:inherit;border:1px solid #819ba8;border-radius:5px;padding:.45em;font:inherit;max-width:100%}
+label>input:not([type=radio]),textarea{display:block;margin-top:3px}textarea{width:100%;min-height:62px}
+.row>label{flex:1 1 100px;min-width:0}.row input:not([type=radio]){width:100%}.pair{display:flex;gap:16px;flex-wrap:wrap}
+.grid{border-collapse:collapse;table-layout:fixed;width:min(100%,355px);margin:10px auto 4px;text-align:center;font:600 14px/1.1 system-ui,sans-serif;color:#334957}
+.grid th,.grid td{padding:0;text-align:center}.grid th{font-weight:500}.grid tbody th,.grid tfoot th{height:32px}
+.grid td{position:relative;background:linear-gradient(to right,transparent calc(50% - .6px),#a7b8c3 0,#a7b8c3 calc(50% + .6px),transparent 0),linear-gradient(to bottom,transparent calc(50% - .6px),#a7b8c3 0,#a7b8c3 calc(50% + .6px),transparent 0)}
+.grid td.yaxis:before,.grid td.xaxis:after{content:"";position:absolute;pointer-events:none;background:#283f51}
+.grid td.yaxis:before{height:100%;width:2px;left:calc(50% - 1px);top:0}.grid td.xaxis:after{height:2px;width:100%;top:calc(50% - 1px);left:0}
+.grid button{display:block;position:relative;z-index:1;width:100%;height:32px;border:0;background:transparent;color:white;padding:0;font-weight:700}
+.grid button[data-point]:not([data-point=""]){background:#195f72;border-radius:50%;max-width:29px;height:29px;margin:auto}.grid button[data-point=B]{background:#7b4525;border-radius:4px}
+.axes{text-align:center;font-size:.9rem}.write{border-bottom:1px solid #8294a0;min-height:2em}.save{background:#195f72;color:white;font-weight:700}.reading{font-weight:bold}
+@page{size:A4 portrait;margin:15mm}
+@media print{body{background:white;font-size:11pt;color:#101b20}main{max-width:none;padding:0}main>:not(#worksheet),#worksheet button{display:none}#worksheet{display:block;border:0;margin:0;padding:0}.grid{width:90mm;print-color-adjust:exact;-webkit-print-color-adjust:exact}.grid tbody th{height:8mm}.write{min-height:12mm}.task{border:1px solid #465d63;background:white}}
+</style></head>
+<body><main>
+<header><a href="index.html">도형의 방정식 홈</a><h1>좌표와 두 점 사이 거리</h1><p>1~2차시 · 작업장 배치도에서 두 작업대의 위치와 직선거리를 구합니다.</p><nav aria-label="수업 자료"><a href="#slides">설명 슬라이드</a><a href="#worksheet">인쇄 학습지</a><a href="#assignment">파일 과제</a></nav></header>
+<section id="slides"><h2>설명 슬라이드</h2><article class="slide" aria-live="polite"><h3 id="slideTitle"></h3><p id="slideBody"></p><p id="prompt"></p></article><div class="actions"><button id="prev" type="button">이전 장</button><span id="count"></span><button id="next" type="button">다음 장</button></div></section>
+<section id="worksheet"><h2>작업장 배치도 · 좌표 풀이 학습지</h2><p>반 __________　번호 ______　이름 ______________</p>
+<p class="task scenario"></p><p>1차시 · 격자 교점에 A와 B를 적고, 각각의 좌표를 (x, y)로 쓰세요.</p><div id="paperGrid"></div><p class="axes">세로축 y (m) · 가로축 x (m) · 한 눈금 1 m</p>
+<p class="write">A (　　　,　　　)　 B (　　　,　　　)</p><p>2차시 · A에서 B로 갈 때 x와 y는 각각 얼마나 변하나요? 방향과 부호를 설명하세요.</p><div class="write"></div>
+<p>두 점을 잇는 직선거리의 계산식, 거리와 단위를 적으세요.</p><div class="write"></div><button type="button" id="printSheet">빈 학습지 A4 인쇄</button></section>
+<section id="assignment"><h2>작업대 위치와 거리 · 파일 과제</h2><p class="task scenario"></p>
+<form id="record"><fieldset><legend>1차시 · 두 점 표시</legend><p>작업대를 선택하고 격자에서 교점을 누르세요. 키보드에서는 방향키로 이동한 뒤 Enter를 누르세요. 다시 표시하면 작업대가 옮겨집니다.</p>
+<div class="pair"><label><input type="radio" name="active" value="A" checked> 작업대 A 표시</label><label><input type="radio" name="active" value="B"> 작업대 B 표시</label></div>
+<div id="plot"></div><p class="axes">세로축 y (m) · 가로축 x (m) · 한 눈금 1 m</p><p class="reading" id="chosen" role="status"></p></fieldset>
+<fieldset><legend>2차시 · 좌표 변화와 직선거리</legend><div class="row"><label>x 변화량 (m)<input name="dx" type="number" required step="any"></label><label>y 변화량 (m)<input name="dy" type="number" required step="any"></label></div>
+<label>A에서 B로 읽은 방향과 부호의 근거<textarea name="reason" required maxlength="400"></textarea></label>
+<label>직선거리를 구한 계산식<input name="formula" required maxlength="140"></label><label>직선거리 (m)<input name="distance" required type="number" min="0" step="any"></label></fieldset>
+<fieldset><legend>학생 정보</legend><div class="row"><label>반<input name="cls" required maxlength="40"></label><label>번호<input name="num" required maxlength="20"></label><label>이름<input name="student" required maxlength="40"></label></div></fieldset>
+<button class="save" type="submit">답안 파일 내려받기</button><p id="status" role="status"></p></form><p>내려받은 파일을 선생님이 안내한 곳에 전달하세요.</p>
+<a href="midpoint-sheet.html">다음 3~4차시 · 중점 이동 과제</a></section></main>
+<script>
+'use strict';
+const slides=[
+ ['1차시 · 원점을 기준으로 위치 읽기','가로축은 x, 세로축은 y입니다. 원점에서 오른쪽·위쪽으로 가면 양수, 왼쪽·아래쪽으로 가면 음수입니다. 좌표는 (x, y) 순서로 씁니다.','원점에서 오른쪽 2칸, 아래 1칸인 점은 (2, −1)입니다. 두 수의 자리를 바꾸면 같은 점일까요?'],
+ ['1차시 · 변화량에 방향 담기','P(2, −1)에서 Q(−1, 1)로 가면 x 변화량은 −1 − 2 = −3, y 변화량은 1 − (−1) = 2입니다. 도착 좌표에서 출발 좌표를 뺍니다.','P와 Q를 반대로 읽으면 두 변화량의 부호는 어떻게 될까요?'],
+ ['2차시 · 직각삼각형으로 거리 구하기','두 점을 가로·세로로 이어 직각삼각형을 만들면 빗변이 두 점 사이 직선거리입니다. 피타고라스 정리로 거리 = √(x 변화량² + y 변화량²)를 구합니다.','P와 Q의 거리는 √((−3)² + 2²) = √13입니다. 격자의 단위가 m이면 결과도 m입니다.'],
+ ['2차시 · 풀이 점검','먼저 점의 위치와 부호를 확인하고, 가로·세로 변화량을 따로 씁니다. 계산식에 대입해 직선거리를 구한 뒤 단위를 붙입니다.','Q에서 P로 되돌아가면 변화량의 부호는 반대입니다. 두 점 사이의 거리가 그대로인 까닭을 설명해 보세요.']
+];
+const byId=id=>document.getElementById(id);
+let slide=0;
+function showSlide(){
+ const [heading,body,prompt]=slides[slide];
+ byId('slideTitle').textContent=heading;byId('slideBody').textContent=body;byId('prompt').textContent=prompt;
+ byId('count').textContent=(slide+1)+' / '+slides.length;byId('prev').disabled=slide===0;byId('next').disabled=slide===slides.length-1;
+}
+byId('prev').onclick=()=>{slide--;showSlide()};byId('next').onclick=()=>{slide++;showSlide()};showSlide();
+for(const element of document.querySelectorAll('.scenario'))element.textContent='작업장 바닥의 원점을 기준으로 작업대 A는 왼쪽 3 m, 아래 1 m, 작업대 B는 오른쪽 1 m, 위 2 m에 있습니다.';
+const form=byId('record'), points={A:null,B:null};
+function paint(){
+ for(const button of byId('plot').querySelectorAll('button')){
+   const names=Object.keys(points).filter(k=>points[k] && points[k][0]===Number(button.dataset.x) && points[k][1]===Number(button.dataset.y));
+   button.textContent=names.join('·');button.dataset.point=names.join('');button.setAttribute('aria-label','x '+button.dataset.x+', y '+button.dataset.y+(names.length?' · '+names.join('·'):''));
+ }
+ byId('chosen').textContent=['A','B'].map(p=>p+' '+(points[p]?'('+points[p].join(', ')+')':'미표시')).join('　');
+}
+function drawGrid(host,interactive){
+ const table=document.createElement('table');table.className='grid';table.setAttribute('aria-label','십자 격자, 세로축 y 가로축 x, 한 눈금 1 m');
+ const body=table.createTBody();
+ for(let y=4;y>=-4;y--){
+   const row=body.insertRow(),label=document.createElement('th');label.scope='row';label.textContent=y;row.append(label);
+   for(let x=-4;x<=4;x++){
+     const cell=row.insertCell();if(x===0)cell.classList.add('yaxis');if(y===0)cell.classList.add('xaxis');
+     if(interactive){
+       const button=document.createElement('button');button.type='button';button.dataset.x=x;button.dataset.y=y;
+       button.tabIndex=(x===0 && y===0)?0:-1;
+       button.onfocus=()=>{const previous=host.querySelector('button[tabindex="0"]');if(previous)previous.tabIndex=-1;button.tabIndex=0};
+       button.onkeydown=e=>{
+         const delta={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,1],ArrowDown:[0,-1]}[e.key];if(!delta)return;
+         e.preventDefault();host.querySelector('button[data-x="'+(x+delta[0])+'"][data-y="'+(y+delta[1])+'"]')?.focus();
+       };
+       button.onclick=()=>{points[form.elements.active.value]=[x,y];paint();byId('status').textContent=''};
+       cell.append(button);
+     }
+   }
+ }
+ const foot=table.createTFoot().insertRow();foot.insertCell();
+ for(let x=-4;x<=4;x++){const label=document.createElement('th');label.scope='col';label.textContent=x;foot.append(label)}
+ host.append(table);
+}
+drawGrid(byId('paperGrid'),false);drawGrid(byId('plot'),true);paint();
+byId('printSheet').onclick=()=>window.print();
+let last='',identifier='';
+form.onsubmit=event=>{
+ event.preventDefault();
+ if(!points.A||!points.B){byId('status').textContent='작업대 A와 B를 모두 격자에 표시하세요.';byId('plot').querySelector('button').focus();return}
+ const val=n=>form.elements[n].value.trim();
+ for(const field of form.querySelectorAll('input[required],textarea[required]')){
+   if(!field.value.trim()){field.focus();byId('status').textContent='빈칸에 내용을 입력하세요.';return}
+ }
+ const answer={type:'practice-answer-v1',tool:'coords',task:'좌표와 두 점 사이 거리 · 작업대 A와 B',cls:val('cls'),num:val('num'),name:val('student'),
+   answers:['격자 표시 · A ('+points.A.join(', ')+'), B ('+points.B.join(', ')+')','A에서 B로 · x 변화량 '+val('dx')+' m, y 변화량 '+val('dy')+' m','방향과 부호의 근거 · '+val('reason'),'직선거리 계산식 · '+val('formula'),'직선거리 · '+val('distance')+' m']};
+ const signature=JSON.stringify(answer);if(last!==signature){identifier=crypto.randomUUID();last=signature}answer.id=identifier;
+ const url=URL.createObjectURL(new Blob([JSON.stringify(answer,null,2)],{type:'application/json'}));
+ const link=document.createElement('a');link.href=url;link.download=('좌표거리_'+answer.cls+'_'+answer.num+'_'+answer.name).replace(/[<>:"/\\|?*]/g,'_')+'.json';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
+ byId('status').textContent='답안 파일을 내려받았습니다. 선생님이 안내한 곳에 전달하세요.';
+};
+</script></body></html>
