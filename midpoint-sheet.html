@@ -1,15 +1,96 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>한 끝점이 움직이면 중점은 어디로 갈까?</title><style>*{box-sizing:border-box}body{margin:0;background:#edf1f0;color:#182c32;font:16px/1.55 system-ui,"맑은 고딕",sans-serif}nav,main{max-width:780px;margin:1rem auto;padding:1.35rem;background:white}nav{display:flex;align-items:center;justify-content:space-between}a{color:#005d56}button{padding:.6rem 1rem;background:#005d56;color:white;border:0;border-radius:.35rem;font:inherit;cursor:pointer}h1{margin:0;font-size:1.75rem}h2{font-size:1.15rem;margin:1.2rem 0 .2rem}p{margin:.4rem 0}.identity{border-block:1px solid #8c9a9a;padding:.6rem 0;margin:1rem 0}.line{height:2rem;border-bottom:1px solid #a1aaaa}.note{color:#395550}.round{border:1px solid #869492;padding:.5rem 1rem;margin-top:1rem}svg{width:100%;height:auto;display:block;max-height:340px}@page{size:A4 portrait;margin:14mm}@media print{body{background:white;color:black;font:11pt/1.45 "맑은 고딕",sans-serif}nav{display:none}main{margin:0;padding:0;max-width:none}.round{break-inside:avoid}.line{height:9mm}svg{height:90mm}.note{color:black}}</style></head>
-<body><nav><a href="index.html">수업 도구로 돌아가기</a><button type="button" onclick="window.print()">학습지 인쇄</button></nav><main><h1>한 끝점이 움직이면 중점은 어디로 갈까?</h1><p class="identity">반 __________　번호 ______　이름 ____________________</p><p>도면에 표시한 두 점 A(−4, −3), B(2, 1)를 잇습니다. 이번 실험에서는 A를 고정하고 <b id="move">B만 오른쪽 4칸 이동합니다.</b></p>
-<h2>1. 화면의 보기를 누르기 전에 예상하기</h2><p>처음 중점 M (　　　 ,　　　 )　　옮긴 끝점 B′ (　　　 ,　　　 )</p><p>예상한 중점 M′ (　　　 ,　　　 )　　내가 이렇게 예상한 이유</p><div class="line"></div>
+<body><style>
+nav,.identity,.coordinates{display:flex;flex-wrap:wrap;gap:.55rem 1rem;align-items:center}
+input,textarea{font:inherit;max-width:100%;border:1px solid #849897;border-radius:.3rem;padding:.3rem .45rem}
+.identity label{flex:1;min-width:5rem}.identity input,textarea{display:block;width:100%}
+.coordinates input{width:4.7rem}.coordinates strong{min-width:6.8rem}textarea{min-height:3.3rem}
+.answer{display:none}button:disabled{background:#677a78}#finding{color:#164d4b;font-weight:bold}
+@media(max-width:520px){main,nav{margin:.5rem 0;padding:1rem}.coordinates{gap:.3rem}.coordinates strong{min-width:6.2rem}}
+@media print{nav,.screen,input,textarea,button{display:none!important}.answer{display:inline-block;min-width:1cm;border-bottom:1px solid #a1aaaa;white-space:pre-wrap;overflow-wrap:anywhere}
+.identity{margin:2mm 0}.identity .answer{min-width:18mm}.coordinates{margin:1mm 0}.reason .answer{display:block;min-height:5mm}h2{margin:3mm 0 0}svg{height:75mm}p{margin:1mm 0}}
+</style><nav><a href="index.html">수업 도구로 돌아가기</a><a href="https://hongyul67-cpu.github.io/cheolgyoan-master/grade-practical.html">교사용 파일 채점</a><button type="button" onclick="window.print()">학습지 인쇄</button></nav><main><h1>한 끝점이 움직이면 중점은 어디로 갈까?</h1>
+<form id="report"><div class="identity"><label>반<input name="cls" required maxlength="16"></label><label>번호<input name="num" required maxlength="10" inputmode="numeric"></label><label>이름<input name="student" required maxlength="30"></label></div><p>도면에 표시한 두 점 A(−4, −3), B(2, 1)를 잇습니다. 이번 실험에서는 A를 고정하고 <b id="move">B만 오른쪽 4칸 이동합니다.</b></p>
+<h2>1. 이동 결과를 보기 전에 예상하기</h2><p id="labGuess" hidden></p><div id="coordinates"></div>
+<label class="reason">내가 이렇게 예상한 이유<textarea name="reason" required maxlength="500"></textarea></label>
+<p class="screen"><button type="button" id="reveal">좌표 예상 확정 · 이동 결과 보기</button></p>
 <h2>2. 좌표에 표시하기</h2><p>한 칸은 1입니다. A, B, M과 B′, M′을 찍고 두 화살표 B → B′, M → M′을 그리세요. 반 칸에 놓이는 점은 눈금 사이에 표시하세요.</p>
 <svg viewBox="0 0 424 337" role="img" aria-label="가로 마이너스 5부터 7, 세로 마이너스 5부터 5까지의 빈 좌표 격자" font-size="12"><path d="M38 14v290" stroke="#b5c2c2" stroke-width="1"/><text x="38" y="321" text-anchor="middle">-5</text><path d="M67 14v290" stroke="#b5c2c2" stroke-width="1"/><text x="67" y="321" text-anchor="middle">-4</text><path d="M96 14v290" stroke="#b5c2c2" stroke-width="1"/><text x="96" y="321" text-anchor="middle">-3</text><path d="M125 14v290" stroke="#b5c2c2" stroke-width="1"/><text x="125" y="321" text-anchor="middle">-2</text><path d="M154 14v290" stroke="#b5c2c2" stroke-width="1"/><text x="154" y="321" text-anchor="middle">-1</text><path d="M183 14v290" stroke="#222" stroke-width="2"/><text x="183" y="321" text-anchor="middle">0</text><path d="M212 14v290" stroke="#b5c2c2" stroke-width="1"/><text x="212" y="321" text-anchor="middle">1</text><path d="M241 14v290" stroke="#b5c2c2" stroke-width="1"/><text x="241" y="321" text-anchor="middle">2</text><path d="M270 14v290" stroke="#b5c2c2" stroke-width="1"/><text x="270" y="321" text-anchor="middle">3</text><path d="M299 14v290" stroke="#b5c2c2" stroke-width="1"/><text x="299" y="321" text-anchor="middle">4</text><path d="M328 14v290" stroke="#b5c2c2" stroke-width="1"/><text x="328" y="321" text-anchor="middle">5</text><path d="M357 14v290" stroke="#b5c2c2" stroke-width="1"/><text x="357" y="321" text-anchor="middle">6</text><path d="M386 14v290" stroke="#b5c2c2" stroke-width="1"/><text x="386" y="321" text-anchor="middle">7</text><path d="M38 304h348" stroke="#b5c2c2" stroke-width="1"/><text x="28" y="308" text-anchor="end">-5</text><path d="M38 275h348" stroke="#b5c2c2" stroke-width="1"/><text x="28" y="279" text-anchor="end">-4</text><path d="M38 246h348" stroke="#b5c2c2" stroke-width="1"/><text x="28" y="250" text-anchor="end">-3</text><path d="M38 217h348" stroke="#b5c2c2" stroke-width="1"/><text x="28" y="221" text-anchor="end">-2</text><path d="M38 188h348" stroke="#b5c2c2" stroke-width="1"/><text x="28" y="192" text-anchor="end">-1</text><path d="M38 159h348" stroke="#222" stroke-width="2"/><text x="28" y="163" text-anchor="end">0</text><path d="M38 130h348" stroke="#b5c2c2" stroke-width="1"/><text x="28" y="134" text-anchor="end">1</text><path d="M38 101h348" stroke="#b5c2c2" stroke-width="1"/><text x="28" y="105" text-anchor="end">2</text><path d="M38 72h348" stroke="#b5c2c2" stroke-width="1"/><text x="28" y="76" text-anchor="end">3</text><path d="M38 43h348" stroke="#b5c2c2" stroke-width="1"/><text x="28" y="47" text-anchor="end">4</text><path d="M38 14h348" stroke="#b5c2c2" stroke-width="1"/><text x="28" y="18" text-anchor="end">5</text><text x="399" y="162">x</text><text x="175" y="10">y</text></svg>
-<h2>3. 화면에서 확인하고 설명하기</h2><p>확인한 M′ (　　　 ,　　　 )　　예상과 같거나 달랐던 점</p><div class="line"></div><p>끝점과 중점의 이동을 가로와 세로 방향으로 비교해 한 문장으로 쓰세요.</p><div class="line"></div>
+<h2>3. 화면에서 확인하고 설명하기</h2><p id="finding" role="status">예상 좌표를 확정하면 이동 결과가 나타납니다.</p>
+<label class="reason">내 예상과 확인한 M′의 좌표를 비교하세요. 끝점과 중점은 가로·세로로 각각 얼마나 움직였나요?<textarea disabled name="comparison" required maxlength="700"></textarea></label>
+<p class="screen"><button id="save" type="submit" disabled>학생 답안 파일 받기</button></p><p class="screen" id="status" role="status">내려받은 JSON 답안 파일을 선생님이 안내한 곳에 전달하세요.</p></form>
 <script>
 const q=new URLSearchParams(location.search);
-const x=Number(q.get('dx')), y=Number(q.get('dy'));
-if(Number.isInteger(x)&&Number.isInteger(y)&&x>=-7&&x<=5&&y>=-6&&y<=4&&(x||y)){
-  const steps=[x && (x>0?'오른쪽 ':'왼쪽 ')+Math.abs(x)+'칸',y && (y>0?'위로 ':'아래로 ')+Math.abs(y)+'칸'].filter(Boolean);
-  document.getElementById('move').textContent='B만 '+steps.join(', ')+' 이동합니다.';
+let dx=Number(q.get('dx')), dy=Number(q.get('dy'));
+if(!Number.isInteger(dx)||!Number.isInteger(dy)||dx < -7||dx>5||dy < -6||dy>4||(!dx&&!dy)){dx=4;dy=0}
+function movement(x,y){return [x && (x>0?'오른쪽 ':'왼쪽 ')+Math.abs(x)+'칸',y && (y>0?'위로 ':'아래로 ')+Math.abs(y)+'칸'].filter(Boolean).join(', ')}
+const move=movement(dx,dy);
+document.getElementById('move').textContent='B만 '+move+' 이동합니다.';
+const guesses=[movement(dx/2,dy/2),move,movement(-dx/2,-dy/2)];
+const previousGuess=/^[012]$/.test(q.get('guess')||'')?guesses[Number(q.get('guess'))]:'';
+if(previousGuess){const p=document.getElementById('labGuess');p.hidden=false;p.textContent='수업 화면에서 처음 고른 중점 이동 · '+previousGuess}
+const form=document.getElementById('report'), field=name=>form.elements.namedItem(name);
+const points=[['M','처음 중점 M'],['B2','옮긴 끝점 B′'],['M2','예상 중점 M′']];
+for(const [key,name] of points){
+  const row=document.createElement('p');row.className='coordinates';
+  const title=document.createElement('strong');title.textContent=name;row.append(title);
+  for(const axis of ['x','y']){
+    const label=document.createElement('label');label.textContent=axis+' ';
+    const input=document.createElement('input');input.type='number';input.step='0.5';input.min='-99';input.max='99';input.name=key+axis;input.required=true;
+    input.setAttribute('aria-label',name+' '+axis);label.append(input);row.append(label);
+  }
+  document.getElementById('coordinates').append(row);
 }
+for(const input of form.querySelectorAll('input,textarea')){
+  const mirror=document.createElement('span');mirror.className='answer';input.after(mirror);
+  input.addEventListener('input',()=>{mirror.textContent=input.value;input.setCustomValidity('')});
+}
+const A=[-4,-3], B=[2,1], M=[-1,-1], end=[B[0]+dx,B[1]+dy], mid=[M[0]+dx/2,M[1]+dy/2];
+const coord=p=>'('+p.join(', ')+')', getPair=k=>[field(k+'x').valueAsNumber,field(k+'y').valueAsNumber];
+const svg=document.querySelector('svg'), ns='http://www.w3.org/2000/svg';
+function xy(p){return [183+29*p[0],159-29*p[1]]}
+function draw(tag,attrs,label){
+  const obj=document.createElementNS(ns,tag);
+  for(const [k,v] of Object.entries(attrs))obj.setAttribute(k,v);
+  if(label)obj.textContent=label;svg.append(obj);
+}
+function line(p,q,color,dashed){
+  const [x1,y1]=xy(p),[x2,y2]=xy(q);
+  draw('line',{x1,y1,x2,y2,stroke:color,'stroke-width':2,'stroke-dasharray':dashed?'5 3':'none'});
+}
+function arrow(p,q,color){
+  line(p,q,color,false);const [x1,y1]=xy(p),[x2,y2]=xy(q),a=Math.atan2(y2-y1,x2-x1);
+  for(const offset of [-.48,.48])draw('line',{x1:x2,y1:y2,x2:x2-11*Math.cos(a+offset),y2:y2-11*Math.sin(a+offset),stroke:color,'stroke-width':2});
+}
+function dot(p,label,color){
+  const [cx,cy]=xy(p);draw('circle',{cx,cy,r:3.5,fill:color});
+  draw('text',{x:cx+5,y:cy+(cy<25?14:-6),fill:color,'font-weight':'bold'},label);
+}
+let result='';
+document.getElementById('reveal').onclick=e=>{
+  const inputs=[...document.querySelectorAll('.coordinates input'),field('reason')];
+  if(!field('reason').value.trim())field('reason').setCustomValidity('예상한 이유를 입력하세요.');
+  if(inputs.some(input=>!input.reportValidity()))return;
+  for(const input of inputs)input.readOnly=true;
+  e.currentTarget.disabled=true;field('comparison').disabled=false;document.getElementById('save').disabled=false;
+  line(A,B,'#657477',true);line(A,end,'#2077a1',false);arrow(B,end,'#2077a1');arrow(M,mid,'#a84412');
+  for(const [p,label,color] of [[A,'A','#20343a'],[B,'B','#46565a'],[M,'M','#823b13'],[end,'B′','#105b8a'],[mid,'M′','#823b13']])dot(p,label,color);
+  result='처음 M '+coord(M)+' → 확인한 M′ '+coord(mid)+' · B′ '+coord(end)+' · 중점은 '+movement(dx/2,dy/2)+' 이동';
+  document.getElementById('finding').textContent=result;svg.setAttribute('aria-label',result);
+  field('comparison').focus();
+};
+let last='',id='';
+form.onsubmit=e=>{
+  e.preventDefault();if(!result)return;
+  for(const input of form.querySelectorAll('input,textarea'))if(!input.value.trim()){input.setCustomValidity('내용을 입력하세요.');input.reportValidity();return}
+  const value=n=>field(n).value.trim(), answers=['고정 A '+coord(A)+' · 처음 B '+coord(B)+' · B 이동 '+move];
+  if(previousGuess)answers.push('수업 화면의 첫 예상 · '+previousGuess);
+  answers.push(points.map(([k,label])=>label+' '+coord(getPair(k))).join(' · '),'예상 이유 · '+value('reason'),result,'좌표와 이동량 비교 · '+value('comparison'));
+  const answer={type:'practice-answer-v1',tool:'midpoint',task:'중점 이동 실험 · '+move,cls:value('cls'),num:value('num'),name:value('student'),answers};
+  const signature=JSON.stringify(answer);if(signature!==last){last=signature;id=crypto.randomUUID()}answer.id=id;
+  const url=URL.createObjectURL(new Blob([JSON.stringify(answer,null,2)],{type:'application/json'}));
+  const link=document.createElement('a');link.href=url;link.download=('중점이동_'+answer.cls+'_'+answer.num+'_'+answer.name).replace(/[<>:"/\\|?*]/g,'_')+'.json';
+  document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
+  document.getElementById('status').textContent='답안 파일을 내려받았습니다. 선생님이 안내한 곳에 전달하세요.';
+};
 </script></main></body></html>
