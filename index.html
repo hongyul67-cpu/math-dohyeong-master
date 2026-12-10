@@ -1752,6 +1752,7 @@ function renderMidMove(box){
     }
     box.innerHTML='<section class="card midlab"><div class="midlab-head"><h3 tabindex="-1">중점 이동 실험 · '+(i+1)+' / '+moves.length+'</h3>'+
       '<progress aria-label="실험 순서" value="'+(i+1)+'" max="'+moves.length+'"></progress></div>'+
+      '<p><a href="midpoint-sheet.html?dx='+dx+'&amp;dy='+dy+'" target="_blank" rel="noopener">이번 실험 좌표 기록지 인쇄</a></p>'+
       '<div class="mid-work"><div class="mid-stage" id="midPlane">'+graph(false)+'</div><div>'+
       '<p>점 A'+P(...A)+'는 고정하고 B'+P(...B)+'를 <b>'+describe(dx,dy)+'</b> 옮깁니다.</p><p><b>중점 M'+P(...M)+'은 어느 쪽으로 몇 칸 움직일까요?</b></p>'+
       '<div class="mid-choices" id="midChoices"></div></div></div>'+
