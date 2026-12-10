@@ -114,6 +114,25 @@
   .tagno{color:var(--warn);font-weight:800;font-size:12px}
   svg.plane{max-width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:10px}
   .figwrap{margin:10px 0;text-align:center}
+  .midlab{padding:clamp(16px,3vw,30px);border-top:4px solid #2255a5}
+  .midlab-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}
+  .midlab-head h3{font-size:clamp(19px,3vw,25px);margin:0;color:#193657}
+  .midlab-head progress{width:76px;height:8px;accent-color:#2563eb}
+  .mid-work{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(16px,3vw,28px);align-items:center}
+  .mid-work p{margin:0 0 12px}
+  .mid-stage{background:#edf3fa;border:1px solid #cedcec;padding:clamp(6px,1.5vw,14px);border-radius:14px}
+  .mid-stage .figwrap{margin:0;line-height:0}
+  .mid-stage .plane{width:100%;display:block}
+  .mid-stage text[font-weight]{font-size:14px;paint-order:stroke;stroke:#fff;stroke-width:2.8px}
+  .mid-choices{display:grid;gap:7px}
+  .mid-choices .btn{width:100%;text-align:left;padding:10px 14px}
+  .mid-choices .btn:focus-visible,.midlab summary:focus-visible{outline:3px solid #2b64b3;outline-offset:2px}
+  .mid-choices .btn[aria-pressed="true"]{background:#e4efff;color:#163968;border-color:#285ba2;opacity:1}
+  .midlab .explain{background:#eff6fd;border-left-color:#3165a4}
+  .midlab summary{cursor:pointer;font-weight:700}
+  @media(max-width:620px){.mid-work{grid-template-columns:1fr}.mid-choices{grid-template-columns:repeat(auto-fit,minmax(112px,1fr))}}
+  @media(prefers-reduced-motion:no-preference){.mid-trail{animation:mid-reveal .55s ease-out both}}
+  @keyframes mid-reveal{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
   table.kv{border-collapse:collapse;margin:8px 0;font-size:14px}
   table.kv td,table.kv th{border:1px solid var(--line);padding:6px 10px}
   table.kv th{background:#f2f5f9}
@@ -129,6 +148,7 @@
 
   <div class="tabs">
     <button class="tab on" data-view="learn">📖 배우기</button>
+    <button class="tab"    data-view="midmove">중점 이동 실험</button>
     <button class="tab"    data-view="practice">✏️ 연습</button>
     <button class="tab"    data-view="exam">🏁 종합시험 20문항</button>
     <button class="tab"    data-view="record">📊 내 기록</button>
@@ -257,6 +277,14 @@ function plane(o){
     const col = it.color || '#2563eb';
     if(it.t==='seg'){
       s += '<line x1="'+px(it.x1)+'" y1="'+py(it.y1)+'" x2="'+px(it.x2)+'" y2="'+py(it.y2)+'" stroke="'+col+'" stroke-width="2"'+(it.dash?' stroke-dasharray="5 4"':'')+'/>';
+    } else if(it.t==='arrow'){
+      const x1=px(it.x1),y1=py(it.y1),x2=px(it.x2),y2=py(it.y2);
+      const length=Math.hypot(x2-x1,y2-y1);
+      if(!length) return;
+      const dx=(x2-x1)/length,dy=(y2-y1)/length;
+      const tx=x2-6*dx,ty=y2-6*dy,bx=tx-7*dx,by=ty-7*dy;
+      s+='<path class="mid-trail" d="M '+(x1+6*dx)+' '+(y1+6*dy)+' L '+bx+' '+by+'" pathLength="1" stroke-dasharray="1" fill="none" stroke="'+col+'" stroke-width="2.6"/>'+
+        '<polygon points="'+tx+','+ty+' '+(bx-4*dy)+','+(by+4*dx)+' '+(bx+4*dy)+','+(by-4*dx)+'" fill="'+col+'"/>';
     } else if(it.t==='line'){
       let p1,p2;
       if(it.b!==0){ p1=[xmin,(-it.c-it.a*xmin)/it.b]; p2=[xmax,(-it.c-it.a*xmax)/it.b]; }
@@ -1677,12 +1705,86 @@ function render(v){
   document.querySelectorAll('.tab').forEach(function(b){ b.classList.toggle('on', b.dataset.view===v); });
   const box=$('#view'); box.innerHTML='';
   if(v==='learn')    renderLearnList(box);
+  if(v==='midmove')  renderMidMove(box);
   if(v==='practice') renderPracticePick(box);
   if(v==='exam')     renderExamIntro(box);
   if(v==='record')   renderRecord(box);
   if(v==='wrong')    renderWrong(box);
   fixMinus(box);
   window.scrollTo(0,0);
+}
+
+/* 한 끝점의 이동에 따른 중점의 변화 — 활동 중의 예상만 화면에 보관한다. */
+function renderMidMove(box){
+  const A=[-4,-3], B=[2,1];
+  const sets=[
+    [[4,0],[0,-4],[-3,2]],
+    [[-2,0],[0,2],[3,-2]],
+    [[2,0],[0,-2],[1,2]]
+  ];
+  let setIndex=0;
+  const midpoint=p=>[(A[0]+p[0])/2,(A[1]+p[1])/2];
+  const M=midpoint(B);
+  function describe(dx,dy){
+    return [dx && (dx>0?'오른쪽 ':'왼쪽 ')+Math.abs(dx)+'칸',
+            dy && (dy>0?'위로 ':'아래로 ')+Math.abs(dy)+'칸'].filter(Boolean).join(', ');
+  }
+  function draw(i){
+    const moves=sets[setIndex];
+    const [dx,dy]=moves[i];
+    const end=[B[0]+dx,B[1]+dy], mid=midpoint(end);
+    const mx=mid[0]-M[0], my=mid[1]-M[1];
+    const actual=describe(mx,my);
+    const seg=(p,shade,dash)=>({t:'seg',x1:A[0],y1:A[1],x2:p[0],y2:p[1],color:shade,dash});
+    const dot=(p,label,color)=>({t:'pt',x:p[0],y:p[1],label,color});
+    function graph(reveal){
+      const items=[seg(B,reveal?'#64748b':'#2563eb',reveal)];
+      if(reveal){
+        items.push(seg(end,'#2563eb',false),
+          {t:'arrow',x1:B[0],y1:B[1],x2:end[0],y2:end[1],color:'#29599f'},
+          {t:'arrow',x1:M[0],y1:M[1],x2:mid[0],y2:mid[1],color:'#a24d10'});
+      }
+      items.push(dot(A,'A','#263548'),dot(B,'B','#64748b'),dot(M,'M','#92400e'));
+      if(reveal) items.push(dot(end,'B′','#1d4ed8'),dot(mid,'M′','#92400e'));
+      const description='좌표평면 위의 선분 A'+P(...A)+' B'+P(...B)+'와 중점 M'+P(...M)+
+        (reveal?' 및 이동 후의 B′'+P(...end)+'와 M′'+P(...mid):'');
+      return '<div role="img" aria-label="'+description+'">'+plane({xmin:-5,xmax:7,ymin:-4,ymax:4,u:30,items})+'</div>';
+    }
+    box.innerHTML='<section class="card midlab"><div class="midlab-head"><h3 tabindex="-1">중점 이동 실험 · '+(i+1)+' / '+moves.length+'</h3>'+
+      '<progress aria-label="실험 순서" value="'+(i+1)+'" max="'+moves.length+'"></progress></div>'+
+      '<div class="mid-work"><div class="mid-stage" id="midPlane">'+graph(false)+'</div><div>'+
+      '<p>점 A'+P(...A)+'는 고정하고 B'+P(...B)+'를 <b>'+describe(dx,dy)+'</b> 옮깁니다.</p><p><b>중점 M'+P(...M)+'은 어느 쪽으로 몇 칸 움직일까요?</b></p>'+
+      '<div class="mid-choices" id="midChoices"></div></div></div>'+
+      '<div id="midObservation"></div></section>';
+    const choices=box.querySelector('#midChoices');
+    const opposite=describe(-mx,-my);
+    const options=[actual,describe(dx,dy),opposite];
+    for(let j=0;j<options.length;j++){
+      const guess=options[(j+i+setIndex+1)%options.length];
+      const button=el('<button class="btn">'+guess+'</button>');
+      choices.appendChild(button);
+      button.onclick=function(){
+        if(button.disabled) return;
+        for(const b of choices.children) b.disabled=true;
+        button.setAttribute('aria-pressed','true');
+        box.querySelector('#midPlane').innerHTML=graph(true);
+        const obs=box.querySelector('#midObservation');
+        obs.innerHTML='<div class="explain" tabindex="-1"><b>'+
+          (guess===actual?'예상과 일치합니다.':'예상과 실제 이동을 비교해 보세요.')+'</b>'+
+          '<div>내 예상 · '+guess+'<br>실제 이동 · '+actual+'</div>'+
+          '<p>점선은 처음 선분 AB, 실선은 이동한 선분 AB′입니다. B′'+P(...end)+'가 되었을 때 중점은 M'+P(...M)+'에서 M′'+P(...mid)+'으로 옮겨졌습니다.</p>'+
+          '<details><summary>짝에게 이유를 설명한 뒤 확인하기</summary><p>중점의 각 좌표는 두 끝점 좌표의 평균입니다. A는 그대로여서 B의 좌표 변화량만 더해진 뒤 2로 나뉩니다. 중점은 B와 같은 방향으로 절반만큼 움직입니다.</p></details></div>'+
+          '<button class="btn btn-primary" style="margin-top:10px">'+(i+1<moves.length?'다음 이동 예상하기':'다른 이동으로 다시 실험')+'</button>';
+        obs.querySelector('.explain').focus();
+        obs.querySelector('button').onclick=function(){
+          if(i+1===moves.length) setIndex=(setIndex+1)%sets.length;
+          draw((i+1)%moves.length);
+        };
+      };
+    }
+    box.querySelector('h3').focus();
+  }
+  draw(0);
 }
 
 /* ───────── 📖 배우기 ───────── */
