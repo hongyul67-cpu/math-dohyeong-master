@@ -11,28 +11,59 @@ table{border-collapse:collapse;width:100%;margin:8px 0}td,th{padding:7px;border:
 @page{size:A4 portrait;margin:15mm}
 @media print{body{background:white;font-size:10.5pt;color:#152735}main{max-width:none;padding:0}main>:not(#worksheet),#worksheet button{display:none}#worksheet{background:white;border:0;margin:0;padding:0}#worksheet figure svg{width:112mm}#worksheet td{height:10mm}.write{border-bottom:1px solid #81949e;min-height:19mm}}
 </style></head><body><main>
-<header><a href="index.html">도형의 방정식 홈</a><h1>직선·원 식과 그래프 대조표</h1><p>5~7차시 · 검사대의 직선 이송 경로와 원형 검사선 위에 놓인 점을 판별합니다.</p><nav><a href="#slides">설명 슬라이드</a><a href="#worksheet">인쇄 학습지</a><a href="#assignment">파일 과제</a></nav></header>
+<header><a href="index.html">도형의 방정식 홈</a><h1>직선·원 식과 그래프 대조표</h1><p>11~17주(21~34차시) · 검사대의 직선 이송 경로와 원형 검사선 위에 놓인 점을 판별합니다. 주마다 <a href="handout/w11.html">A4 유인물</a>(11~17주)과 <a href="handout/m3-plus.html">보충지</a>가 있습니다.</p><nav><a href="#slides">설명 슬라이드</a><a href="#worksheet">인쇄 학습지</a><a href="#assignment">파일 과제</a></nav></header>
 <section id="slides"><h2>설명 슬라이드</h2><div class="slide" aria-live="polite"><h3 id="heading"></h3><p id="bodyText"></p><p id="question"></p></div><div class="row"><button id="prev">이전 장</button><span id="position"></span><button id="next">다음 장</button></div></section>
 <section id="worksheet"><h2>검사대의 직선 경로와 원형 검사선</h2><p>반 __________　번호 ______　이름 ______________</p><figure id="paper"></figure>
-<p class="write">5차시 · 직선식과 근거가 되는 두 눈금점</p><p class="write">6차시 · 원의 중심, 반지름, 원의 식</p>
-<p>7차시 · 점의 위치를 보고 아래 표를 채우세요.</p><table><thead><tr><th>점</th><th>좌표</th><th>직선 위인가?</th><th>원 위인가?</th></tr></thead><tbody><tr><th>A</th><td></td><td></td><td></td></tr><tr><th>B</th><td></td><td></td><td></td></tr><tr><th>D</th><td></td><td></td><td></td></tr></tbody></table>
+<p class="write">11~13주 · 직선식과 근거가 되는 두 눈금점</p><p class="write">14~15주 · 원의 중심, 반지름, 원의 식</p>
+<p>16~17주 · 점의 위치를 보고 아래 표를 채우세요.</p><table><thead><tr><th>점</th><th>좌표</th><th>직선 위인가?</th><th>원 위인가?</th></tr></thead><tbody><tr><th>A</th><td></td><td></td><td></td></tr><tr><th>B</th><td></td><td></td><td></td></tr><tr><th>D</th><td></td><td></td><td></td></tr></tbody></table>
 <p class="write">한 점을 골라 좌표를 두 식에 대입한 결과와 판단을 쓰세요.</p><button id="printSheet">빈 학습지 A4 인쇄</button></section>
 <section id="assignment"><h2>파일 과제 · 검사점 판독</h2><p>실선은 직선 이송 경로, 파선은 원형 검사선입니다. 원 위의 점은 중심으로부터의 거리가 반지름과 같습니다.</p><figure id="drawing"></figure>
 <div class="points" aria-label="점의 좌표 읽기"><button type="button" data-point="A">점 A 읽기</button><button type="button" data-point="B">점 B 읽기</button><button type="button" data-point="D">점 D 읽기</button></div><p id="readout" class="readout" role="status">점을 선택해 눈금에서 읽은 좌표와 대조하세요.</p>
-<form id="answers"><fieldset><legend>5차시 · 직선</legend><label>실선에 맞는 식<select required name="line"><option value="">선택</option><option>y = x − 1</option><option>y = x + 1</option><option>y = −x + 1</option></select></label><label>직선 위의 두 눈금점과 식을 고른 근거<textarea required maxlength="450" name="lineEvidence"></textarea></label></fieldset>
-<fieldset><legend>6차시 · 원</legend><label>파선에 맞는 식<select required name="circle"><option value="">선택</option><option>(x − 1)² + y² = 4</option><option>(x + 1)² + y² = 4</option><option>(x − 1)² + y² = 2</option></select></label><label>중심과 반지름을 격자에서 어떻게 읽었나요?<textarea required maxlength="450" name="circleEvidence"></textarea></label></fieldset>
-<fieldset><legend>7차시 · 세 점 판독</legend><p>각 점이 어느 도형 위에 있는지 고르세요.</p><div id="cases" class="row"></div><label>검산할 점<select name="testPoint" required><option value="">선택</option><option>A</option><option>B</option><option>D</option></select></label><label>고른 점의 좌표를 두 식에 대입한 결과와 판단<textarea required maxlength="600" name="verify"></textarea></label></fieldset>
+<form id="answers"><fieldset><legend>11~13주 · 직선</legend><label>실선에 맞는 식<select required name="line"><option value="">선택</option><option>y = x − 1</option><option>y = x + 1</option><option>y = −x + 1</option></select></label><label>직선 위의 두 눈금점과 식을 고른 근거<textarea required maxlength="450" name="lineEvidence"></textarea></label></fieldset>
+<fieldset><legend>14~15주 · 원</legend><label>파선에 맞는 식<select required name="circle"><option value="">선택</option><option>(x − 1)² + y² = 4</option><option>(x + 1)² + y² = 4</option><option>(x − 1)² + y² = 2</option></select></label><label>중심과 반지름을 격자에서 어떻게 읽었나요?<textarea required maxlength="450" name="circleEvidence"></textarea></label></fieldset>
+<fieldset><legend>16~17주 · 세 점 판독</legend><p>각 점이 어느 도형 위에 있는지 고르세요.</p><div id="cases" class="row"></div><label>검산할 점<select name="testPoint" required><option value="">선택</option><option>A</option><option>B</option><option>D</option></select></label><label>고른 점의 좌표를 두 식에 대입한 결과와 판단<textarea required maxlength="600" name="verify"></textarea></label></fieldset>
 <fieldset><legend>학생 정보</legend><div class="row"><label>반<input required name="cls" maxlength="40"></label><label>번호<input required name="num" maxlength="20"></label><label>이름<input required name="student" maxlength="40"></label></div></fieldset>
-<button class="save" type="submit">답안 파일 내려받기</button><p id="status" role="status"></p></form><p>내려받은 파일을 선생님이 안내한 곳에 전달하세요.</p><a href="midpoint-sheet.html">이전 3~4차시 · 중점 이동</a></section>
+<button class="save" type="submit">답안 파일 내려받기</button><p id="status" role="status"></p></form><p>내려받은 파일을 선생님이 안내한 곳에 전달하세요.</p><a href="midpoint-sheet.html">이전 6~10주 · 중점 이동</a></section>
 </main><script>
 'use strict';
 const byId=id=>document.getElementById(id);
 const deck=[
- ['5차시 · 직선의 기울기와 절편','직선 y = ax + b에서 x가 1만큼 늘 때 y는 a만큼 변합니다. y축과 만나는 점은 (0, b)입니다.','(0, 2)와 (1, 4)를 지나는 직선은 y = 2x + 2입니다. 두 점을 각각 대입해 양변이 같은지 확인하세요.'],
- ['6차시 · 원의 중심과 반지름','중심 (a, b)에서 거리 r만큼 떨어진 점 (x, y)는 (x − a)² + (y − b)² = r²을 만족합니다.','예를 들어 중심이 (−2, 1)이고 반지름이 3인 원은 (x + 2)² + (y − 1)² = 9입니다. 안쪽 점도 이 등식을 만족할까요?'],
- ['7차시 · 눈으로 본 위치를 식에 대입하기','예제 직선 y = 2x + 2와 예제 원 (x + 2)² + (y − 1)² = 9에 점 (1, 1)을 대입합니다. 직선은 1 ≠ 4, 원은 9 = 9이므로 이 점은 원 위에만 있습니다.','같은 점이어도 두 식의 판정은 다를 수 있습니다. 두 식을 모두 만족하는 점은 그래프의 어디에 있을까요?'],
- ['7차시 · 대조표 작성','학습지의 새 그래프에서 직선의 눈금점 두 개, 원의 중심과 가장자리 점을 찾으세요. 세 검사점의 위치를 먼저 판단한 뒤 한 점을 골라 두 식으로 검산하세요.','그림에서 선들이 겹쳐 보이면 어떤 계산이 두 도형의 공통점인지 확인해 줄까요?']
-];
+ [
+ "11주 · 두 눈금점으로 기울기 구하기",
+ "직선 위에서 격자 교점에 정확히 놓인 두 점(눈금점)을 고릅니다. 기울기 = y 변화량 ÷ x 변화량입니다. 오른쪽 위로 오르면 양수, 오른쪽 아래로 내려가면 음수입니다.",
+ "(−1, −3)과 (2, 3)을 지나는 직선은 x 변화량 3, y 변화량 6 → 기울기 2입니다. 다른 두 눈금점을 골라도 기울기가 같을까요?"
+ ],
+ [
+ "12주 · 직선의 기울기와 절편",
+ "직선 y = ax + b에서 x가 1만큼 늘 때 y는 a만큼 변합니다. y축과 만나는 점은 (0, b)입니다.",
+ "(0, 2)와 (1, 4)를 지나는 직선은 y = 2x + 2입니다. 두 점을 각각 대입해 양변이 같은지 확인하세요."
+ ],
+ [
+ "13주 · 기울기는 같고 절편이 다르면",
+ "기울기가 같은 두 직선은 기울어진 정도가 같아 만나지 않습니다(평행). 절편의 차이만큼 위아래로 떨어져 있습니다.",
+ "y = ½x − 1과 y = ½x + 2는 기울기가 같고 절편이 3 차이입니다. 두 번째 직선은 첫 번째를 어느 쪽으로 몇 칸 옮긴 것일까요?"
+ ],
+ [
+ "14주 · 원의 중심과 반지름",
+ "중심 (a, b)에서 거리 r만큼 떨어진 점 (x, y)는 (x − a)² + (y − b)² = r²을 만족합니다. 반지름은 중심에서 수평으로 가장자리까지 센 칸 수로 읽습니다.",
+ "예를 들어 중심이 (−2, 1)이고 반지름이 3인 원은 (x + 2)² + (y − 1)² = 9입니다. 중심 x가 −2인데 식에는 왜 +2가 들어갈까요?"
+ ],
+ [
+ "15주 · 대입값과 r² 비교하기",
+ "점의 좌표를 원의 식 왼쪽에 대입해 r²과 견줍니다. 같으면 원 위, 작으면 원 안, 크면 원 밖입니다.",
+ "(1, 3)을 (x + 2)² + (y − 1)² = 9에 넣으면 9 + 4 = 13 > 9 → 원 밖입니다. 안쪽 점도 이 등식을 만족할까요?"
+ ],
+ [
+ "16주 · 눈으로 본 위치를 식에 대입하기",
+ "예제 직선 y = 2x + 2와 예제 원 (x + 2)² + (y − 1)² = 9에 점 (1, 1)을 대입합니다. 직선은 1 ≠ 4, 원은 9 = 9이므로 이 점은 원 위에만 있습니다.",
+ "같은 점이어도 두 식의 판정은 다를 수 있습니다. 학습지의 새 그래프에서 직선의 눈금점 두 개, 원의 중심과 가장자리 점을 찾아 식을 읽어 보세요."
+ ],
+ [
+ "17주 · 두 조건을 모두 만족하는 점",
+ "직선 경로 위에 있고(직선식 양변이 같고) 원형 검사 범위 안에 있는(대입값 ≤ r²) 점만 두 조건을 모두 만족합니다. 세 검사점의 위치를 먼저 눈으로 판단한 뒤 한 점을 골라 두 식으로 검산하세요.",
+ "그림에서 선들이 겹쳐 보이면 어떤 계산이 두 조건의 공통점인지 확인해 줄까요?"
+ ]
+ ];
 let slide=0;
 function renderSlide(){
  const [title,text,prompt]=deck[slide];byId('heading').textContent=title;byId('bodyText').textContent=text;byId('question').textContent=prompt;

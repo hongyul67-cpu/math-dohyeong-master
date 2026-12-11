@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>11주 유인물 · 두 점과 기울기 계산표 · 수학 도형의 방정식</title>
+<link rel="stylesheet" href="https://hongyul67-cpu.github.io/links/handout.css">
+<style>.hd .hd-two{align-items:center}.hd figure svg text{font-family:"Malgun Gothic","맑은 고딕",sans-serif}.hd .hd-page>.hd-foot{margin-top:auto}.hd .hd-page>section.hd-q:last-of-type{margin-bottom:3mm}</style></head>
+<body class="hd">
+<nav class="hd-bar" aria-label="유인물 이동"><a href="../line-circle.html?w=11#slides">11주 수업 슬라이드</a><a href="https://hongyul67-cpu.github.io/links-master/semester/geometry.html#w11">17주 작업표</a><a href="m3-plus.html">보충지</a><a href="../line-circle.html#assignment">파일 과제</a><a href="../index.html">과목 홈</a><button type="button" onclick="print()">A4 인쇄</button></nav>
+<article class="hd-page">
+<header class="hd-head"><p class="hd-course">수학 도형의 방정식 · 11주(21~22차시) · 유인물 · 모듈 3 「직선·원의 조건을 식과 그래프로 연결하기」</p>
+<h1>두 점과 기울기 계산표</h1><p class="hd-who">반<span></span>번호<span></span>이름<span class="name"></span></p></header>
+<p class="hd-link"><b>오늘 볼 것</b> 슬라이드 1장 「11주 · 두 눈금점으로 기울기 구하기」 · 배우기 Ⅰ-2 직선의 방정식<br><b>지난주에서 받는 값</b> 3주 변화량(도착 − 출발)과 9주 「x·y를 따로」 — 오늘은 y 변화량을 x 변화량으로 나눕니다.</p>
+<section class="hd-ref" aria-label="받는 자료"><p class="hd-cap">받는 자료 · 이송 경로 격자(수업용 가상 작업장) · 한 눈금 1 m · 직선 ℓ은 예제, 점선 m은 따라 풀기</p>
+<div class="hd-two" style="grid-template-columns:1.1fr 1fr"><figure style="width:62mm;max-width:100%;margin:0 auto"><svg viewBox="0 0 286 302" role="img" aria-label="직선 ℓ과 점선 m이 그려진 격자. ℓ 위에 눈금점 두 개가 찍혀 있다." font-size="16">
+<path d="M36 14V272" stroke="#9aa7b1" stroke-width="1.1"/>
+<text x="36" y="291" text-anchor="middle" fill="#222">−4</text>
+<path d="M64 14V272" stroke="#9aa7b1" stroke-width="1.1"/>
+<text x="64" y="291" text-anchor="middle" fill="#222">−3</text>
+<path d="M92 14V272" stroke="#9aa7b1" stroke-width="1.1"/>
+<text x="92" y="291" text-anchor="middle" fill="#222">−2</text>
+<path d="M120 14V272" stroke="#9aa7b1" stroke-width="1.1"/>
+<text x="120" y="291" text-anchor="middle" fill="#222">−1</text>
+<path d="M148 14V272" stroke="#1f2f3d" stroke-width="2.4"/>
+<text x="148" y="291" text-anchor="middle" fill="#222">0</text>
+<path d="M176 14V272" stroke="#9aa7b1" stroke-width="1.1"/>
+<text x="176" y="291" text-anchor="middle" fill="#222">1</text>
+<path d="M204 14V272" stroke="#9aa7b1" stroke-width="1.1"/>
+<text x="204" y="291" text-anchor="middle" fill="#222">2</text>
+<path d="M232 14V272" stroke="#9aa7b1" stroke-width="1.1"/>
+<text x="232" y="291" text-anchor="middle" fill="#222">3</text>
+<path d="M260 14V272" stroke="#9aa7b1" stroke-width="1.1"/>
+<text x="260" y="291" text-anchor="middle" fill="#222">4</text>
+<path d="M36 272H266" stroke="#9aa7b1" stroke-width="1.1"/>
+<text x="28" y="277" text-anchor="end" fill="#222">−4</text>
+<path d="M36 244H266" stroke="#9aa7b1" stroke-width="1.1"/>
+<text x="28" y="249" text-anchor="end" fill="#222">−3</text>
+<path d="M36 216H266" stroke="#9aa7b1" stroke-width="1.1"/>
+<text x="28" y="221" text-anchor="end" fill="#222">−2</text>
+<path d="M36 188H266" stroke="#9aa7b1" stroke-width="1.1"/>
+<text x="28" y="193" text-anchor="end" fill="#222">−1</text>
+<path d="M36 160H266" stroke="#1f2f3d" stroke-width="2.4"/>
+<path d="M36 132H266" stroke="#9aa7b1" stroke-width="1.1"/>
+<text x="28" y="137" text-anchor="end" fill="#222">1</text>
+<path d="M36 104H266" stroke="#9aa7b1" stroke-width="1.1"/>
+<text x="28" y="109" text-anchor="end" fill="#222">2</text>
+<path d="M36 76H266" stroke="#9aa7b1" stroke-width="1.1"/>
+<text x="28" y="81" text-anchor="end" fill="#222">3</text>
+<path d="M36 48H266" stroke="#9aa7b1" stroke-width="1.1"/>
+<text x="28" y="53" text-anchor="end" fill="#222">4</text>
+<path d="M36 20H266" stroke="#9aa7b1" stroke-width="1.1"/>
+<text x="28" y="25" text-anchor="end" fill="#222">5</text>
+<text x="270" y="165" font-style="italic">x</text><text x="154" y="14" font-style="italic">y</text>
+<path d="M106.0 272.0L232.0 20.0" stroke="#123f66" stroke-width="3"/>
+<text x="226.0" y="42.0" font-weight="700" style="paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round">ℓ</text>
+<path d="M36.0 48.0L260.0 160.0" stroke="#123f66" stroke-width="3" stroke-dasharray="9 6"/>
+<text x="72.0" y="56.0" font-weight="700" style="paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round">m</text>
+<circle cx="120" cy="244" r="5.5" fill="#111"/>
+<circle cx="204" cy="76" r="5.5" fill="#111"/>
+</svg></figure><div><p><b>눈금점</b> — 직선이 격자 교점을 정확히 지나는 점</p><p><b>기울기</b> = y 변화량 ÷ x 변화량</p><p>오른쪽 위로 오르면 양수(+), 오른쪽 아래로 내려가면 음수(−), 수평이면 0</p></div></div></section>
+<section class="hd-q"><h2><span class="hd-n">1</span>빈칸을 채우세요. 기울기 = (　) 변화량 ÷ (　) 변화량. 직선 위 어느 두 눈금점을 골라도 기울기는 (　　　). <em class="hd-kind">빈칸</em></h2>
+</section>
+<section class="hd-q"><h2><span class="hd-n">2</span>직선 모양과 기울기 부호를 이어 쓰세요: 오른쪽 위로 오름 → (　　　), 오른쪽 아래로 내려감 → (　　　), 수평 → (　　　) <em class="hd-kind">짝짓기</em></h2>
+</section>
+<section class="hd-q"><h2><span class="hd-n">3</span>그림의 점선 m 위 눈금점을 세 개 이상 찾아 ●로 찍으세요. <em class="hd-kind">표시</em></h2>
+</section>
+<section class="hd-q hd-ex"><h2><span class="hd-n">4</span>예제 — 직선 ℓ의 기울기 <em class="hd-kind">풀이를 다 보여 줌</em></h2>
+<table><colgroup><col style="width:30%"><col style="width:22%"><col style="width:22%"><col style="width:26%"></colgroup><thead><tr><th class="c">두 눈금점</th><th class="c">x 변화량</th><th class="c">y 변화량</th><th class="c">기울기</th></tr></thead><tbody><tr><td class="c">(−1, −3) → (2, 3)</td><td class="c">2 − (−1) = 3</td><td class="c">3 − (−3) = 6</td><td class="c">6 ÷ 3 = 2</td></tr></tbody></table><p>오른쪽 위로 오르는 직선이라 양수 — 부호가 맞습니다.</p><ol></ol></section>
+<section class="hd-q"><h2><span class="hd-n">5</span>예제처럼 m 위 두 눈금점 (−2, 3) → (2, 1)로 기울기를 구하세요. <em class="hd-kind">따라 풀기</em></h2>
+<table><colgroup><col style="width:30%"><col style="width:22%"><col style="width:22%"><col style="width:26%"></colgroup><tbody><tr><td class="hd-blank"></td><td class="hd-blank"></td><td class="hd-blank"></td><td class="hd-blank"></td></tr></tbody></table></section>
+<section class="hd-q"><h2><span class="hd-n">6</span>같은 m에서 다른 두 눈금점 (−4, 4) → (4, 0)으로 다시 구해 5번과 같은지 보세요. <em class="hd-kind">따라 풀기</em></h2>
+<table><colgroup><col style="width:30%"><col style="width:22%"><col style="width:22%"><col style="width:26%"></colgroup><tbody><tr><td class="hd-blank"></td><td class="hd-blank"></td><td class="hd-blank"></td><td class="hd-blank"></td></tr></tbody></table></section>
+<section class="hd-q"><h2><span class="hd-n">7</span>R(−3, 2)와 S(3, −2)를 지나는 직선의 기울기를 구하세요. 짝은 −3/2이라고 썼습니다. 무엇을 바꿔 나눴는지 쓰고, 부호가 직선 모양과 맞는지 확인하세요. <em class="hd-kind">혼자 풀기</em></h2>
+<div class="hd-lines"><i></i><i></i></div></section>
+<section class="hd-q"><h2><span class="hd-n">8</span>맞으면 ○, 틀리면 × 하세요. <em class="hd-kind">확인</em></h2>
+<p>(　　) 기울기를 구할 때 두 눈금점의 순서를 바꿔도 값은 같다.　(　　) 오른쪽 아래로 내려가는 직선의 기울기는 양수다.</p></section>
+<footer class="hd-foot"><p><b>파일 과제</b> 「직선·원 식과 그래프 대조표」(17주 제출) 「직선 위의 두 눈금점과 식을 고른 근거」에 오늘처럼 두 눈금점과 변화량을 씁니다.</p>
+<p><b>다음 주(12주)</b> 이 종이를 보관하세요. 직선이 y축과 만나는 점(절편)을 읽어 식을 세웁니다.</p></footer>
+</article>
+</body></html>

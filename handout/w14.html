@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>14주 유인물 · 중심·반지름 표시도 · 수학 도형의 방정식</title>
+<link rel="stylesheet" href="https://hongyul67-cpu.github.io/links/handout.css">
+<style>.hd .hd-two{align-items:center}.hd figure svg text{font-family:"Malgun Gothic","맑은 고딕",sans-serif}.hd .hd-page>.hd-foot{margin-top:auto}.hd .hd-page>section.hd-q:last-of-type{margin-bottom:3mm}</style></head>
+<body class="hd">
+<nav class="hd-bar" aria-label="유인물 이동"><a href="../line-circle.html?w=14#slides">14주 수업 슬라이드</a><a href="https://hongyul67-cpu.github.io/links-master/semester/geometry.html#w14">17주 작업표</a><a href="m3-plus.html">보충지</a><a href="../line-circle.html#assignment">파일 과제</a><a href="../index.html">과목 홈</a><button type="button" onclick="print()">A4 인쇄</button></nav>
+<article class="hd-page">
+<header class="hd-head"><p class="hd-course">수학 도형의 방정식 · 14주(27~28차시) · 유인물 · 모듈 3 「직선·원의 조건을 식과 그래프로 연결하기」</p>
+<h1>중심·반지름 표시도</h1><p class="hd-who">반<span></span>번호<span></span>이름<span class="name"></span></p></header>
+<p class="hd-link"><b>오늘 볼 것</b> 슬라이드 4장 「14주 · 원의 중심과 반지름」 · 배우기 Ⅰ-3 원의 방정식<br><b>지난주에서 받는 값</b> 1모듈 두 점 사이 거리 — 원 위의 모든 점은 중심에서 같은 거리(반지름)에 있습니다.</p>
+<section class="hd-ref" aria-label="받는 자료"><p class="hd-cap">받는 자료 · 원형 회전대 두 개(수업용 가상 작업장) · 한 눈금 1 m · C₁은 예제(실선), C₂는 따라 풀기(점선)</p>
+<div class="hd-two" style="grid-template-columns:1.15fr 1fr"><figure style="width:76mm;max-width:100%;margin:0 auto"><svg viewBox="0 0 332 266" role="img" aria-label="원 C₁과 점선 원 C₂가 그려진 격자." font-size="16">
+<path d="M36 14V236" stroke="#9aa7b1" stroke-width="1.1"/>
+<text x="36" y="255" text-anchor="middle" fill="#222">−5</text>
+<path d="M63 14V236" stroke="#9aa7b1" stroke-width="1.1"/>
+<text x="63" y="255" text-anchor="middle" fill="#222">−4</text>
+<path d="M90 14V236" stroke="#9aa7b1" stroke-width="1.1"/>
+<text x="90" y="255" text-anchor="middle" fill="#222">−3</text>
+<path d="M117 14V236" stroke="#9aa7b1" stroke-width="1.1"/>
+<text x="117" y="255" text-anchor="middle" fill="#222">−2</text>
+<path d="M144 14V236" stroke="#9aa7b1" stroke-width="1.1"/>
+<text x="144" y="255" text-anchor="middle" fill="#222">−1</text>
+<path d="M171 14V236" stroke="#1f2f3d" stroke-width="2.4"/>
+<text x="171" y="255" text-anchor="middle" fill="#222">0</text>
+<path d="M198 14V236" stroke="#9aa7b1" stroke-width="1.1"/>
+<text x="198" y="255" text-anchor="middle" fill="#222">1</text>
+<path d="M225 14V236" stroke="#9aa7b1" stroke-width="1.1"/>
+<text x="225" y="255" text-anchor="middle" fill="#222">2</text>
+<path d="M252 14V236" stroke="#9aa7b1" stroke-width="1.1"/>
+<text x="252" y="255" text-anchor="middle" fill="#222">3</text>
+<path d="M279 14V236" stroke="#9aa7b1" stroke-width="1.1"/>
+<text x="279" y="255" text-anchor="middle" fill="#222">4</text>
+<path d="M306 14V236" stroke="#9aa7b1" stroke-width="1.1"/>
+<text x="306" y="255" text-anchor="middle" fill="#222">5</text>
+<path d="M36 236H312" stroke="#9aa7b1" stroke-width="1.1"/>
+<text x="28" y="241" text-anchor="end" fill="#222">−4</text>
+<path d="M36 209H312" stroke="#9aa7b1" stroke-width="1.1"/>
+<text x="28" y="214" text-anchor="end" fill="#222">−3</text>
+<path d="M36 182H312" stroke="#9aa7b1" stroke-width="1.1"/>
+<text x="28" y="187" text-anchor="end" fill="#222">−2</text>
+<path d="M36 155H312" stroke="#9aa7b1" stroke-width="1.1"/>
+<text x="28" y="160" text-anchor="end" fill="#222">−1</text>
+<path d="M36 128H312" stroke="#1f2f3d" stroke-width="2.4"/>
+<path d="M36 101H312" stroke="#9aa7b1" stroke-width="1.1"/>
+<text x="28" y="106" text-anchor="end" fill="#222">1</text>
+<path d="M36 74H312" stroke="#9aa7b1" stroke-width="1.1"/>
+<text x="28" y="79" text-anchor="end" fill="#222">2</text>
+<path d="M36 47H312" stroke="#9aa7b1" stroke-width="1.1"/>
+<text x="28" y="52" text-anchor="end" fill="#222">3</text>
+<path d="M36 20H312" stroke="#9aa7b1" stroke-width="1.1"/>
+<text x="28" y="25" text-anchor="end" fill="#222">4</text>
+<text x="316" y="133" font-style="italic">x</text><text x="177" y="14" font-style="italic">y</text>
+<circle cx="117" cy="101" r="81" fill="none" stroke="#8a3b12" stroke-width="3"/>
+<circle cx="252" cy="182" r="54" fill="none" stroke="#8a3b12" stroke-width="3" stroke-dasharray="9 6"/>
+<text x="46.80000000000001" y="30.799999999999997" font-weight="700" style="paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round">C₁</text>
+<text x="284.4" y="230.6" font-weight="700" style="paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round">C₂</text>
+</svg></figure><div><p>중심 (a, b), 반지름 r인 원</p><p><b>(x − a)² + (y − b)² = r²</b></p><p>반지름은 중심에서 <b>수평으로</b> 가장자리까지 센 칸 수</p><p>중심 x가 −2이면 식에는 (x + 2)²</p></div></div></section>
+<section class="hd-q"><h2><span class="hd-n">1</span>빈칸을 채우세요. 중심 (a, b), 반지름 r인 원의 식: (x − 　)² + (y − 　)² = (　　) <em class="hd-kind">빈칸</em></h2>
+</section>
+<section class="hd-q"><h2><span class="hd-n">2</span>식에서 중심과 반지름을 읽어 쓰세요: (x − 4)² + (y + 1)² = 25 → 중심 (　　, 　　), 반지름 (　　) <em class="hd-kind">짝짓기</em></h2>
+</section>
+<section class="hd-q"><h2><span class="hd-n">3</span>그림 C₁의 중심에 +를 하고, 중심에서 오른쪽 가장자리까지 반지름 선분을 그려 칸 수를 쓰세요. <em class="hd-kind">표시</em></h2>
+</section>
+<section class="hd-q hd-ex"><h2><span class="hd-n">4</span>예제 — 원 C₁ <em class="hd-kind">풀이를 다 보여 줌</em></h2>
+<table><colgroup><col style="width:18%"><col style="width:24%"><col style="width:22%"><col style="width:36%"></colgroup><thead><tr><th class="c">중심</th><th class="c">수평 가장자리 점</th><th class="c">반지름</th><th class="c">식</th></tr></thead><tbody><tr><td class="c">(−2, 1)</td><td class="c">(1, 1)</td><td class="c">1 − (−2) = 3</td><td class="c">(x + 2)² + (y − 1)² = 9</td></tr></tbody></table><p>검산: (1, 1)을 넣으면 (1 + 2)² + (1 − 1)² = 9 ✓</p><ol></ol></section>
+<section class="hd-q"><h2><span class="hd-n">5</span>예제처럼 원 C₂의 중심·수평 가장자리 점·반지름·식을 쓰세요. <em class="hd-kind">따라 풀기</em></h2>
+<table><colgroup><col style="width:18%"><col style="width:24%"><col style="width:22%"><col style="width:36%"></colgroup><tbody><tr><td class="hd-blank"></td><td class="hd-blank"></td><td class="hd-blank"></td><td class="hd-blank"></td></tr></tbody></table></section>
+<section class="hd-q"><h2><span class="hd-n">6</span>거꾸로 식 (x + 3)² + (y + 1)² = 16을 보고 중심·반지름을 쓰고, 수평 가장자리 점 하나로 검산하세요. <em class="hd-kind">따라 풀기</em></h2>
+<table><colgroup><col style="width:18%"><col style="width:16%"><col style="width:26%"><col style="width:40%"></colgroup><thead><tr><th class="c">중심</th><th class="c">반지름</th><th class="c">수평 가장자리 점</th><th class="c">검산</th></tr></thead><tbody><tr><td class="hd-blank"></td><td class="hd-blank"></td><td class="hd-blank"></td><td class="hd-blank"></td></tr></tbody></table></section>
+<section class="hd-q"><h2><span class="hd-n">7</span>회전 테이블의 중심이 (1, 3), 가장자리 한 점이 (4, 3)입니다. 원의 식을 쓰세요. 짝은 (x − 1)² + (y − 3)² = 3으로 적었습니다. 무엇이 틀렸는지 쓰세요. <em class="hd-kind">혼자 풀기</em></h2>
+<div class="hd-lines"><i></i><i></i></div></section>
+<section class="hd-q"><h2><span class="hd-n">8</span>맞으면 ○, 틀리면 × 하세요. <em class="hd-kind">확인</em></h2>
+<p>(　　) 중심이 (−2, 1)인 원의 식에는 (x + 2)²가 들어간다.　(　　) 원의 식 오른쪽 수는 반지름이다.</p></section>
+<footer class="hd-foot"><p><b>파일 과제</b> 「직선·원 식과 그래프 대조표」 「원 · 파선에 맞는 식」과 「중심과 반지름을 격자에서 어떻게 읽었나요?」에 오늘 순서(중심 → 수평 가장자리 점 → 반지름 → 식)로 씁니다(17주 제출).</p>
+<p><b>다음 주(15주)</b> 이 종이를 보관하세요. 점을 원의 식에 대입해 원 위·안·밖을 가립니다.</p></footer>
+</article>
+</body></html>
