@@ -20,12 +20,12 @@ label>input:not([type=radio]),textarea{display:block;margin-top:3px}textarea{wid
 .grid td.yaxis:before{height:100%;width:2px;left:calc(50% - 1px);top:0}.grid td.xaxis:after{height:2px;width:100%;top:calc(50% - 1px);left:0}
 .grid button{display:block;position:relative;z-index:1;width:100%;height:32px;border:0;background:transparent;color:white;padding:0;font-weight:700}
 .grid button[data-point]:not([data-point=""]){background:#195f72;border-radius:50%;max-width:29px;height:29px;margin:auto}.grid button[data-point=B]{background:#7b4525;border-radius:4px}
-.axes{text-align:center;font-size:.9rem}.write{border-bottom:1px solid #8294a0;min-height:2em}.save{background:#195f72;color:white;font-weight:700}.reading{font-weight:bold}
+.axes{text-align:center;font-size:.9rem}.paper-grid{display:block;width:min(100%,355px);height:auto;margin:10px auto 4px}.write{border-bottom:1px solid #8294a0;min-height:2em}.save{background:#195f72;color:white;font-weight:700}.reading{font-weight:bold}
 @page{size:A4 portrait;margin:15mm}
-@media print{body{background:white;font-size:11pt;color:#101b20}main{max-width:none;padding:0}main>:not(#worksheet),#worksheet button{display:none}#worksheet{display:block;border:0;margin:0;padding:0}.grid{width:90mm;print-color-adjust:exact;-webkit-print-color-adjust:exact}.grid tbody th{height:8mm}.write{min-height:12mm}.task{border:1px solid #465d63;background:white}}
+@media print{body{background:white;font-size:11pt;color:#101b20}main{max-width:none;padding:0}main>:not(#worksheet),#worksheet button{display:none}#worksheet{display:block;border:0;margin:0;padding:0}.paper-grid{width:108mm}.write{min-height:24mm}.task{border:1px solid #465d63;background:white}}
 </style></head>
 <body><main>
-<header><a href="index.html">도형의 방정식 홈</a><h1>좌표와 두 점 사이 거리</h1><p>1~2차시 · 작업장 배치도에서 두 작업대의 위치와 직선거리를 구합니다.</p><nav aria-label="수업 자료"><a href="#slides">설명 슬라이드</a><a href="#worksheet">인쇄 학습지</a><a href="#assignment">파일 과제</a></nav></header>
+<header><a href="index.html">도형의 방정식 홈</a><h1>좌표와 두 점 사이 거리</h1><p>1~5주(1~10차시) · 작업장 배치도에서 두 작업대의 위치와 직선거리를 구합니다. 주마다 <a href="handout/w01.html">A4 유인물</a>(1~5주)과 <a href="handout/m1-plus.html">보충지</a>가 있습니다.</p><nav aria-label="수업 자료"><a href="#slides">설명 슬라이드</a><a href="#worksheet">인쇄 학습지</a><a href="#assignment">파일 과제</a></nav></header>
 <section id="slides"><h2>설명 슬라이드</h2><article class="slide" aria-live="polite"><h3 id="slideTitle"></h3><p id="slideBody"></p><p id="prompt"></p></article><div class="actions"><button id="prev" type="button">이전 장</button><span id="count"></span><button id="next" type="button">다음 장</button></div></section>
 <section id="worksheet"><h2>작업장 배치도 · 좌표 풀이 학습지</h2><p>반 __________　번호 ______　이름 ______________</p>
 <p class="task scenario"></p><p>1차시 · 격자 교점에 A와 B를 적고, 각각의 좌표를 (x, y)로 쓰세요.</p><div id="paperGrid"></div><p class="axes">세로축 y (m) · 가로축 x (m) · 한 눈금 1 m</p>
@@ -44,10 +44,11 @@ label>input:not([type=radio]),textarea{display:block;margin-top:3px}textarea{wid
 <script>
 'use strict';
 const slides=[
- ['1차시 · 원점을 기준으로 위치 읽기','가로축은 x, 세로축은 y입니다. 원점에서 오른쪽·위쪽으로 가면 양수, 왼쪽·아래쪽으로 가면 음수입니다. 좌표는 (x, y) 순서로 씁니다.','원점에서 오른쪽 2칸, 아래 1칸인 점은 (2, −1)입니다. 두 수의 자리를 바꾸면 같은 점일까요?'],
- ['1차시 · 변화량에 방향 담기','P(2, −1)에서 Q(−1, 1)로 가면 x 변화량은 −1 − 2 = −3, y 변화량은 1 − (−1) = 2입니다. 도착 좌표에서 출발 좌표를 뺍니다.','P와 Q를 반대로 읽으면 두 변화량의 부호는 어떻게 될까요?'],
- ['2차시 · 직각삼각형으로 거리 구하기','두 점을 가로·세로로 이어 직각삼각형을 만들면 빗변이 두 점 사이 직선거리입니다. 피타고라스 정리로 거리 = √(x 변화량² + y 변화량²)를 구합니다.','P와 Q의 거리는 √((−3)² + 2²) = √13입니다. 격자의 단위가 m이면 결과도 m입니다.'],
- ['2차시 · 풀이 점검','먼저 점의 위치와 부호를 확인하고, 가로·세로 변화량을 따로 씁니다. 계산식에 대입해 직선거리를 구한 뒤 단위를 붙입니다.','Q에서 P로 되돌아가면 변화량의 부호는 반대입니다. 두 점 사이의 거리가 그대로인 까닭을 설명해 보세요.']
+ ['1주 · 원점을 기준으로 위치 읽기','가로축은 x, 세로축은 y입니다. 원점에서 오른쪽·위쪽으로 가면 양수, 왼쪽·아래쪽으로 가면 음수입니다. 좌표는 (x, y) 순서로 씁니다.','원점에서 오른쪽 2칸, 아래 1칸인 점은 (2, −1)입니다. 두 수의 자리를 바꾸면 같은 점일까요?'],
+ ['2주 · 사분면과 좌표의 부호','x축과 y축은 평면을 네 구역으로 나눕니다. 오른쪽 위가 제1사분면이고, 시계 반대 방향으로 제2·제3·제4사분면입니다. 제2사분면은 x가 음수, y가 양수입니다.','K(−1, 3)은 x를 보고 왼쪽, y를 보고 위쪽 → 제2사분면입니다. 축 위의 점(x나 y가 0)은 어느 사분면에도 속하지 않습니다.'],
+ ['3주 · 변화량에 방향 담기','P(2, −1)에서 Q(−1, 1)로 가면 x 변화량은 −1 − 2 = −3, y 변화량은 1 − (−1) = 2입니다. 도착 좌표에서 출발 좌표를 뺍니다.','P와 Q를 반대로 읽으면 두 변화량의 부호는 어떻게 될까요?'],
+ ['4주 · 직각삼각형으로 거리 구하기','두 점을 가로·세로로 이어 직각삼각형을 만들면 빗변이 두 점 사이 직선거리입니다. 피타고라스 정리로 거리 = √(x 변화량² + y 변화량²)를 구합니다.','P와 Q의 거리는 √((−3)² + 2²) = √13입니다. 격자의 단위가 m이면 결과도 m입니다.'],
+ ['5주 · 풀이 점검과 단위','먼저 점의 위치와 부호를 확인하고, 가로·세로 변화량을 따로 씁니다. 계산식에 대입해 직선거리를 구한 뒤 단위를 붙입니다. 한 눈금이 0.5 m인 배치도라면 칸 수로 구한 거리에 0.5를 곱합니다. M(−2, −1)→N(2, 2)는 5칸 × 0.5 = 2.5 m입니다.','Q에서 P로 되돌아가면 변화량의 부호는 반대입니다. 두 점 사이의 거리가 그대로인 까닭을 설명해 보세요.']
 ];
 const byId=id=>document.getElementById(id);
 let slide=0;
@@ -67,6 +68,12 @@ function paint(){
  byId('chosen').textContent=['A','B'].map(p=>p+' '+(points[p]?'('+points[p].join(', ')+')':'미표시')).join('　');
 }
 function drawGrid(host,interactive){
+ if(!interactive){ // 인쇄 학습지는 SVG 모눈 — 칸 배경 줄은 인쇄에서 세로줄이 빠졌다(plus-geometry)
+   const p=v=>40+v*36;let g='<svg class="paper-grid" viewBox="0 0 400 400" role="img" aria-label="빈 모눈, 가로 x와 세로 y 모두 −4부터 4까지, 한 눈금 1 m" font-size="15" font-family="sans-serif">';
+   for(let i=0;i<=8;i++){const c=i===4?'#1f3444':'#8d9ea9',w=i===4?2.4:1;g+='<path d="M'+p(i+0.5)+' 22V346" stroke="'+c+'" stroke-width="'+w+'"/><path d="M22 '+p(i+0.5)+'H346" stroke="'+c+'" stroke-width="'+w+'"/>';
+     g+='<text x="'+p(i+0.5)+'" y="372" text-anchor="middle">'+(i-4)+'</text><text x="12" y="'+(p(8.5-i)+5)+'" text-anchor="middle">'+(i-4)+'</text>'}
+   host.innerHTML=g+'<text x="356" y="'+(p(4.5)+5)+'">x</text><text x="'+(p(4.5)+6)+'" y="16">y</text></svg>';return;
+ }
  const table=document.createElement('table');table.className='grid';table.setAttribute('aria-label','십자 격자, 세로축 y 가로축 x, 한 눈금 1 m');
  const body=table.createTBody();
  for(let y=4;y>=-4;y--){
@@ -108,4 +115,4 @@ form.onsubmit=event=>{
  byId('status').textContent='답안 파일을 내려받았습니다. 선생님이 안내한 곳에 전달하세요.';
 };
 </script><script src="https://hongyul67-cpu.github.io/links/answer-submit.js" defer></script>
-</body></html>
+<script src="https://hongyul67-cpu.github.io/links/lesson-nav.js" defer></script></body></html>
