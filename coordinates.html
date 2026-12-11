@@ -114,5 +114,5 @@ form.onsubmit=event=>{
  const link=document.createElement('a');link.href=url;link.download=('좌표거리_'+answer.cls+'_'+answer.num+'_'+answer.name).replace(/[<>:"/\\|?*]/g,'_')+'.json';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
  byId('status').textContent='답안 파일을 내려받았습니다. 선생님이 안내한 곳에 전달하세요.';
 };
-</script><script src="practice-weeks.js?v=1" defer></script><script src="https://hongyul67-cpu.github.io/links/answer-submit.js" defer></script>
+</script><script src="practice-weeks.js?v=2" defer></script><script src="https://hongyul67-cpu.github.io/links/answer-submit.js" defer></script>
 <script src="https://hongyul67-cpu.github.io/links/lesson-nav.js" defer></script></body></html>
