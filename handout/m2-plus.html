@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>모듈 2 보충지 · 중점과 끝점 이동 · 수학 도형의 방정식</title>
+<link rel="stylesheet" href="https://hongyul67-cpu.github.io/links/handout.css">
+<style>.hd .hd-two{align-items:center}.hd figure svg text{font-family:"Malgun Gothic","맑은 고딕",sans-serif}.hd .hd-page>.hd-foot{margin-top:auto}.hd .hd-page>section.hd-q:last-of-type{margin-bottom:3mm}</style></head>
+<body class="hd">
+<nav class="hd-bar" aria-label="유인물 이동"><a href="w06.html">6주 유인물</a><a href="https://hongyul67-cpu.github.io/links-master/semester/geometry.html#w6">17주 작업표</a><a href="../midpoint-sheet.html#report">파일 과제</a><a href="../index.html">과목 홈</a><button type="button" onclick="print()">A4 인쇄</button></nav>
+<article class="hd-page">
+<header class="hd-head"><p class="hd-course">수학 도형의 방정식 · 모듈 2 보충지 · 앞 · 쉬운 단계 · 「한 끝점 이동 때 중점 변화 예측하기」(6~10주)</p>
+<h1>중점과 끝점 이동 — 앞 · 쉬운 단계</h1><p class="hd-who">반<span></span>번호<span></span>이름<span class="name"></span></p></header>
+<p class="hd-link"><b>언제 쓰나</b> 6~10주 유인물에서 막힌 학생(절반·평균·축 나누기를 한 단계씩)<br><b>받는 값</b> 7주 「x끼리, y끼리 평균」</p>
+<section class="hd-ref" aria-label="받는 자료"><p class="hd-cap">받는 자료 · 작은 격자 · 한 눈금 1</p>
+<div class="hd-two" style="grid-template-columns:1.15fr 1fr"><figure style="width:70mm;max-width:100%;margin:0 auto"><svg viewBox="0 0 323 253" role="img" aria-label="A(−2, 1)과 B(4, 3)을 잇는 선분." font-size="16">
+<path d="M36 14V223" stroke="#9aa7b1" stroke-width="1.1"/>
+<text x="36" y="242" text-anchor="middle" fill="#222">−3</text>
+<path d="M65 14V223" stroke="#9aa7b1" stroke-width="1.1"/>
+<text x="65" y="242" text-anchor="middle" fill="#222">−2</text>
+<path d="M94 14V223" stroke="#9aa7b1" stroke-width="1.1"/>
+<text x="94" y="242" text-anchor="middle" fill="#222">−1</text>
+<path d="M123 14V223" stroke="#1f2f3d" stroke-width="2.4"/>
+<text x="123" y="242" text-anchor="middle" fill="#222">0</text>
+<path d="M152 14V223" stroke="#9aa7b1" stroke-width="1.1"/>
+<text x="152" y="242" text-anchor="middle" fill="#222">1</text>
+<path d="M181 14V223" stroke="#9aa7b1" stroke-width="1.1"/>
+<text x="181" y="242" text-anchor="middle" fill="#222">2</text>
+<path d="M210 14V223" stroke="#9aa7b1" stroke-width="1.1"/>
+<text x="210" y="242" text-anchor="middle" fill="#222">3</text>
+<path d="M239 14V223" stroke="#9aa7b1" stroke-width="1.1"/>
+<text x="239" y="242" text-anchor="middle" fill="#222">4</text>
+<path d="M268 14V223" stroke="#9aa7b1" stroke-width="1.1"/>
+<text x="268" y="242" text-anchor="middle" fill="#222">5</text>
+<path d="M297 14V223" stroke="#9aa7b1" stroke-width="1.1"/>
+<text x="297" y="242" text-anchor="middle" fill="#222">6</text>
+<path d="M36 223H303" stroke="#9aa7b1" stroke-width="1.1"/>
+<text x="28" y="228" text-anchor="end" fill="#222">−3</text>
+<path d="M36 194H303" stroke="#9aa7b1" stroke-width="1.1"/>
+<text x="28" y="199" text-anchor="end" fill="#222">−2</text>
+<path d="M36 165H303" stroke="#9aa7b1" stroke-width="1.1"/>
+<text x="28" y="170" text-anchor="end" fill="#222">−1</text>
+<path d="M36 136H303" stroke="#1f2f3d" stroke-width="2.4"/>
+<path d="M36 107H303" stroke="#9aa7b1" stroke-width="1.1"/>
+<text x="28" y="112" text-anchor="end" fill="#222">1</text>
+<path d="M36 78H303" stroke="#9aa7b1" stroke-width="1.1"/>
+<text x="28" y="83" text-anchor="end" fill="#222">2</text>
+<path d="M36 49H303" stroke="#9aa7b1" stroke-width="1.1"/>
+<text x="28" y="54" text-anchor="end" fill="#222">3</text>
+<path d="M36 20H303" stroke="#9aa7b1" stroke-width="1.1"/>
+<text x="28" y="25" text-anchor="end" fill="#222">4</text>
+<text x="307" y="141" font-style="italic">x</text><text x="129" y="14" font-style="italic">y</text>
+<path d="M65 107L239 49" stroke="#123f66" stroke-width="3"/>
+<circle cx="65" cy="107" r="5.5" fill="#111"/>
+<text x="45" y="99" font-weight="700" style="paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round">A</text>
+<circle cx="239" cy="49" r="5.5" fill="#111"/>
+<text x="247" y="41" font-weight="700" style="paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round">B</text>
+</svg></figure><div><p>① x끼리 더해 ÷ 2</p><p>② y끼리 더해 ÷ 2</p><p>③ (x, y)로 쓴다</p><p>④ 끝점이 움직이면 중점은 <b>같은 방향, 절반</b></p></div></div></section>
+<section class="hd-q"><h2><span class="hd-n">1</span>그림의 A, B 좌표를 쓰세요. A(　　, 　　)　B(　　, 　　) <em class="hd-kind">빈칸</em></h2>
+</section>
+<section class="hd-q hd-ex"><h2><span class="hd-n">2</span>예제 — A와 B의 중점 <em class="hd-kind">풀이를 다 보여 줌</em></h2>
+<table><colgroup><col style="width:20%"><col style="width:45%"><col style="width:35%"></colgroup><thead><tr><th class="c">축</th><th class="c">합</th><th class="c">÷ 2</th></tr></thead><tbody><tr><th class="c">x</th><td class="c">−2 + 4 = 2</td><td class="c">1</td></tr><tr><th class="c">y</th><td class="c">1 + 3 = 4</td><td class="c">2</td></tr></tbody></table><p>→ M(1, 2)</p><ol></ol></section>
+<section class="hd-q"><h2><span class="hd-n">3</span>예제처럼 C(1, −2)와 D(5, 2)의 중점을 구하세요. <em class="hd-kind">따라 풀기</em></h2>
+<table><colgroup><col style="width:20%"><col style="width:45%"><col style="width:35%"></colgroup><thead><tr><th class="c">축</th><th class="c">합</th><th class="c">÷ 2</th></tr></thead><tbody><tr><th class="c">x</th><td class="hd-blank"></td><td class="hd-blank"></td></tr><tr><th class="c">y</th><td class="hd-blank"></td><td class="hd-blank"></td></tr></tbody></table></section>
+<section class="hd-q"><h2><span class="hd-n">4</span>A는 그대로 두고 B를 오른쪽 2칸 옮겨 B′(6, 3)이 되었습니다. 새 중점을 구하고, 예제의 M에서 몇 칸 움직였는지 쓰세요. <em class="hd-kind">따라 풀기</em></h2>
+<table><colgroup><col style="width:50%"><col style="width:50%"></colgroup><thead><tr><th class="c">새 중점</th><th class="c">움직인 칸</th></tr></thead><tbody><tr><td class="hd-blank"></td><td class="hd-blank"></td></tr></tbody></table></section>
+<section class="hd-q"><h2><span class="hd-n">5</span>E(−3, −1)과 F(3, 3)의 중점을 구하고, F를 아래로 4칸 옮기면 중점이 어디로 몇 칸 움직이는지 쓰세요. <em class="hd-kind">혼자 풀기</em></h2>
+<div class="hd-lines"><i></i><i></i></div></section>
+<section class="hd-q"><h2><span class="hd-n">6</span>맞으면 ○, 틀리면 × 하세요. <em class="hd-kind">확인</em></h2>
+<p>(　　) (4 + (−2)) ÷ 2 = 1이다.　(　　) 끝점이 아래로 4칸 가면 중점도 아래로 4칸 간다.</p></section>
+<footer class="hd-foot"><p><b>파일 과제</b> 막힌 칸을 여기서 풀어 본 뒤 원래 주의 유인물로 돌아갑니다.</p></footer>
+</article>
+<article class="hd-page">
+<header class="hd-head"><p class="hd-course">수학 도형의 방정식 · 모듈 2 보충지 · 뒤 · 심화 · 「한 끝점 이동 때 중점 변화 예측하기」(6~10주)</p>
+<h1>중점과 끝점 이동 — 뒤 · 심화</h1><p class="hd-who">반<span></span>번호<span></span>이름<span class="name"></span></p></header>
+<p class="hd-link"><b>언제 쓰나</b> 10주를 끝낸 학생 · 컴퓨터 지원 설계(CAD)·가공에서 쓰는 mm 중점<br><b>받는 값</b> 공통 현장 자료 롤러 받침대 RB-20 · 바닥판 100 × 60, 바닥 볼트 구멍 2-Ø11, 피치 70 ± 0.2 · 축 배치(축 왼쪽 끝 0 기준) 베어링 중심 20·100, 롤러 70~90</p>
+<section class="hd-ref" aria-label="받는 자료"><p class="hd-cap">받는 자료 · RB-20 바닥판(위에서 본 그림, 수업용으로 단순화) · 왼쪽 아래 모서리가 원점, 단위 mm</p>
+<figure style="width:150mm;margin:0 auto"><svg viewBox="0 0 700 330" role="img" aria-label="가로 100, 세로 60 mm 바닥판에 구멍 H1(15, 20)과 H2(85, 20)이 있다." font-size="19"><rect x="150" y="40" width="400" height="240" fill="none" stroke="#111" stroke-width="3"/><circle cx="210" cy="200" r="22" fill="none" stroke="#111" stroke-width="2.5"/><circle cx="490" cy="200" r="22" fill="none" stroke="#111" stroke-width="2.5"/><path d="M210 168v64M178 200h64M490 168v64M458 200h64M350 40v240" stroke="#555" stroke-dasharray="10 4 2 4"/><text x="210" y="155" text-anchor="middle" font-weight="700">H1 (15, 20)</text><text x="490" y="155" text-anchor="middle" font-weight="700">H2 (85, 20)</text><text x="358" y="70">가운데선</text><circle cx="150" cy="280" r="5"/><text x="140" y="304" text-anchor="end">원점 (0, 0)</text><text x="560" y="304">(100, 0)</text><text x="560" y="40">(100, 60)</text></svg></figure></section>
+<section class="hd-q"><h2><span class="hd-n">7</span>H1과 H2의 중점을 구하고, 바닥판 가운데선(x = 50) 위에 있는지 쓰세요. <em class="hd-kind">심화</em></h2>
+<div class="hd-lines"><i></i><i></i></div></section>
+<section class="hd-q"><h2><span class="hd-n">8</span>H2를 잘못 뚫어 실제 중심이 (85.4, 20.0)이 되었습니다. 두 구멍의 중점은 x 방향으로 몇 mm 움직였나요? 피치 70 ± 0.2 안에 드나요? <em class="hd-kind">심화</em></h2>
+<div class="hd-lines"><i></i><i></i></div></section>
+<section class="hd-q"><h2><span class="hd-n">9</span>다른 판에서 두 구멍의 중점이 (50, 30), 한 구멍이 (15, 20)입니다. 나머지 구멍의 좌표를 구하고, 구한 방법을 쓰세요. <em class="hd-kind">심화</em></h2>
+<div class="hd-lines"><i></i><i></i></div></section>
+<section class="hd-q"><h2><span class="hd-n">10</span>축 위 한 줄(x축)만 보면 베어링 중심은 20과 100, 롤러는 70~90입니다. 두 베어링 중심의 한가운데와 롤러의 한가운데를 구하고, 롤러가 어느 쪽으로 몇 mm 치우쳐 있는지 쓰세요. <em class="hd-kind">심화</em></h2>
+<div class="hd-lines"><i></i><i></i><i></i><i></i><i></i></div></section>
+<footer class="hd-foot"><p><b>파일 과제</b> 심화 답은 제출하지 않지만, 10주 과제의 「비교」를 쓸 때 같은 생각(끝점 이동량 ÷ 2 = 중점 이동량)을 씁니다.</p></footer>
+</article>
+</body></html>
