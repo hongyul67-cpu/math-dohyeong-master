@@ -79,7 +79,7 @@ const config=[
  {
   "open": "두 직선이 같은 방향으로 기울어 있나요?",
   "name": "두 직선 대조 그림",
-  "question": "두 번째 직선은 첫 번째를 어느 쪽으로 몇 칸 옮긴 것일까요?",
+  "question": "세로로만 옮긴다면 어느 쪽으로 몇 칸 옮겨야 두 번째 직선이 될까요?",
   "evidence": "그림에서 확인한 근거를 적어 보세요. 두 절편의 차이"
  },
  {
@@ -135,7 +135,7 @@ function figure(n){
   }
   case 8:case 9:case 10:{
    const [dx,dy]=n===8?[-6,0]:n===9?[2,4]:[-2,4];
-   const [a,b,x,y]=n===8?[-2,1,2,3]:[-4,-4,2,0];
+   const [a,b,x,y]=n===8?[-2,1,2,3]:n===10?[-4,-3,2,1]:[-4,-4,2,0];
    let u=(a+x)/2,v=(b+y)/2;
    line(a,b,x,y);line(a,b,x+dx,y+dy,m);
    line(x,y,x+dx,y+dy,g,'5 3');line(u,v,u+dx/2,v+dy/2,g,'5 3');

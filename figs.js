@@ -170,7 +170,7 @@ var FIGS = (function () {
 
   /* ── 11. 부등식 3종 세트 ── */
   ineqparab: { topics: ['ineq'],
-    cap: '이차부등식을 포물선으로 보면 — x축 위(> 0)는 두 근의 바깥, x축 아래(< 0)는 사이',
+    cap: '위로 열린 포물선이 x축과 두 점에서 만나면 두 근의 바깥은 양수, 사이는 음수',
     draw: function () {
       var s = '';
       function panel(ox, p, q, sign, title) {

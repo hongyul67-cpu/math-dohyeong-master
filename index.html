@@ -136,6 +136,13 @@
   table.kv{border-collapse:collapse;margin:8px 0;font-size:14px}
   table.kv td,table.kv th{border:1px solid var(--line);padding:6px 10px}
   table.kv th{background:#f2f5f9}
+@media(max-width:540px){
+    #view .card{min-width:0;overflow-wrap:anywhere}
+    #view .fx,#view .explain,#view .qtext{max-width:100%;overflow-x:auto}
+    #view .fld{min-width:0;max-width:100%}
+    #view .fld input,#view .fld select{max-width:100%;font-size:16px}
+    #view .tlist{grid-template-columns:minmax(0,1fr)}
+  }
 </style>
 </head>
 <body>
@@ -146,8 +153,8 @@
     <span class="sub" id="hdSub"></span>
   </header>
 
-  <nav aria-label="교사 설명 슬라이드" style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:12px auto"><strong>교사 설명 슬라이드</strong><button type="button" data-explain="coordinates.html?w=1#slides" style="background:#e5f4f5;color:#15464d;border:1px solid #88aeb2;border-radius:8px;font:inherit;cursor:pointer;padding:7px 11px">좌표와 거리 5장</button><button type="button" data-explain="midpoint-sheet.html?w=6#slides" style="background:#e5f4f5;color:#15464d;border:1px solid #88aeb2;border-radius:8px;font:inherit;cursor:pointer;padding:7px 11px">중점 이동 5장</button><button type="button" data-explain="line-circle.html?w=11#slides" style="background:#e5f4f5;color:#15464d;border:1px solid #88aeb2;border-radius:8px;font:inherit;cursor:pointer;padding:7px 11px">직선과 원 7장</button></nav><script>document.querySelectorAll('[data-explain]').forEach(b=>b.addEventListener('click',()=>location.assign(b.dataset.explain)));</script><p><a href="coordinates.html">1~2차시 · 좌표와 두 점 사이 거리 수업 및 파일 과제</a></p>
-  <p><a href="line-circle.html">5~7차시 · 직선·원 식과 그래프 대조표</a></p>
+  <nav aria-label="교사 설명 슬라이드" style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:12px auto"><strong>교사 설명 슬라이드</strong><button type="button" data-explain="coordinates.html?w=1#slides" style="background:#e5f4f5;color:#15464d;border:1px solid #88aeb2;border-radius:8px;font:inherit;cursor:pointer;padding:7px 11px">좌표와 거리 5장</button><button type="button" data-explain="midpoint-sheet.html?w=6#slides" style="background:#e5f4f5;color:#15464d;border:1px solid #88aeb2;border-radius:8px;font:inherit;cursor:pointer;padding:7px 11px">중점 이동 5장</button><button type="button" data-explain="line-circle.html?w=11#slides" style="background:#e5f4f5;color:#15464d;border:1px solid #88aeb2;border-radius:8px;font:inherit;cursor:pointer;padding:7px 11px">직선과 원 7장</button></nav><script>document.querySelectorAll('[data-explain]').forEach(b=>b.addEventListener('click',()=>location.assign(b.dataset.explain)));</script><p><a href="coordinates.html">좌표와 두 점 사이 거리 수업 및 파일 과제</a></p>
+  <p><a href="line-circle.html">직선·원 식과 그래프 대조표</a></p>
   <div class="tabs">
     <button class="tab on" data-view="learn">📖 배우기</button>
     <button class="tab"    data-view="midmove">중점 이동 실험</button>
@@ -238,9 +245,12 @@ function lineMN(m,n){
 }
 /* 숫자 읽기 — "3/2", "-0.5", "( 3 )" 모두 처리 */
 function val(s){
-  s = String(s).trim().replace(/\s+/g,'').replace(/[−–—]/g,'-').replace(/[()（）]/g,'');
+  s = String(s).normalize('NFKC').trim().replace(/[−–—]/g,'-');
+  if (/^\([^()]*\)$/.test(s)) s=s.slice(1,-1).trim();
+  if (/\d\s+\d/.test(s)) return NaN;
+  s=s.replace(/\s+/g,'').replace(/(^|[+-]|\x2f)\./g,(_,prefix)=>prefix+'0.');
   if(s==='') return NaN;
-  const m = s.match(/^(-?\d+(?:\.\d+)?)\/(-?\d+(?:\.\d+)?)$/);
+  const m = s.match(/^([+-]?\d+(?:\.\d+)?)\/(-?\d+(?:\.\d+)?)$/);
   if(m){ const d=parseFloat(m[2]); return d===0?NaN:parseFloat(m[1])/d; }
   if(/^[-+]?\d+(\.\d+)?$/.test(s)) return parseFloat(s);
   return NaN;
@@ -248,7 +258,8 @@ function val(s){
 function same(u,a){
   const x=val(u), y=val(a);
   if(!isNaN(x) && !isNaN(y)) return Math.abs(x-y) < 1e-9;
-  return String(u).trim().replace(/\s+/g,'') === String(a).trim().replace(/\s+/g,'');
+  if (!isNaN(y)) return false;
+  return String(u).trim() === String(a).trim();
 }
 
 /* ───────── 1) 좌표평면 그림 (SVG 직접 그리기) ─────────
@@ -296,7 +307,11 @@ function plane(o){
       s += '<circle clip-path="url(#'+cid+')" cx="'+px(it.cx)+'" cy="'+py(it.cy)+'" r="'+(it.r*u)+'" fill="'+(it.fill||'rgba(37,99,235,.07)')+'" stroke="'+col+'" stroke-width="2"/>';
     } else if(it.t==='pt'){
       s += '<circle cx="'+px(it.x)+'" cy="'+py(it.y)+'" r="4" fill="'+col+'"/>';
-      if(it.label) s += '<text x="'+(px(it.x)+7)+'" y="'+(py(it.y)-7)+'" font-size="11" font-weight="700" fill="'+col+'">'+it.label+'</text>';
+      if(it.label) {
+        const flip=px(it.x)+9+it.label.length*11>w-2;
+        const textY=py(it.y)<20?py(it.y)+16:py(it.y)-7;
+        s += '<text x="'+(px(it.x)+(flip?-7:7))+'" y="'+textY+'" font-size="11" font-weight="700" text-anchor="'+(flip?'end':'start')+'" fill="'+col+'" style="paint-order:stroke;stroke:white;stroke-width:2px">'+it.label+'</text>';
+      }
     }
   });
   s += '</svg>';
@@ -309,7 +324,7 @@ function fit(pts, extra){
   let xmin=0,xmax=0,ymin=0,ymax=0;
   pts.forEach(function(p){ xmin=Math.min(xmin,p[0]); xmax=Math.max(xmax,p[0]);
                            ymin=Math.min(ymin,p[1]); ymax=Math.max(ymax,p[1]); });
-  xmin-=m; xmax+=m; ymin-=m; ymax+=m;
+  xmin=Math.floor(xmin)-m; xmax=Math.ceil(xmax)+m; ymin=Math.floor(ymin)-m; ymax=Math.ceil(ymax)+m;
   const span=Math.max(xmax-xmin,ymax-ymin);
   const u=Math.max(9,Math.min(24,Math.floor(320/span)));
   return {xmin:xmin,xmax:xmax,ymin:ymin,ymax:ymax,u:u};
@@ -370,6 +385,7 @@ function g_mid2(){
   return {
     _dbg:{A:[x1,y1],M:[mx,my]},
     tag:'중점으로 나머지 끝점 찾기',
+    solFig:planeOf([[x1,y1],[x2,y2]],[{t:'seg',x1,y1,x2,y2},{t:'pt',x:x1,y:y1,label:'A'},{t:'pt',x:mx,y:my,label:'M',color:'#e5484d'},{t:'pt',x:x2,y:y2,label:'B'}]),
     q:'선분 AB 의 중점이 M'+P(mx,my)+' 이고 한 끝점이 A'+P(x1,y1)+' 일 때, 다른 끝점 <b>B</b> 의 좌표를 구하시오.',
     fig: planeOf([[x1,y1],[mx,my]],[{t:'pt',x:x1,y:y1,label:'A'},{t:'pt',x:mx,y:my,label:'M',color:'#e5484d'}]),
     hint:'M 의 좌표 = (A 좌표 + B 좌표) ÷ 2 이므로, <b>A 좌표 + B 좌표 = M 좌표 × 2</b> 입니다.',
@@ -388,6 +404,7 @@ function g_cent1(){
   let x1,x2,x3,y1,y2,y3;
   do{ x1=R(-8,8); x2=R(-8,8); x3=R(-8,8); }while((x1+x2+x3)%3!==0);
   do{ y1=R(-8,8); y2=R(-8,8); y3=R(-8,8); }while((y1+y2+y3)%3!==0);
+  if ((x2-x1)*(y3-y1)===(x3-x1)*(y2-y1)) return g_cent1();
   const gx=(x1+x2+x3)/3, gy=(y1+y2+y3)/3;
   return {
     _dbg:{A:[x1,y1],B:[x2,y2],C:[x3,y3]},
@@ -410,10 +427,15 @@ function g_cent2(){
   let a,x2,x3,y1,y2,y3;
   do{ a=RZ(-7,7); x2=RZ(-7,7); x3=RZ(-7,7); }while((a+x2+x3)%3!==0);
   do{ y1=RZ(-7,7); y2=RZ(-7,7); y3=RZ(-7,7); }while((y1+y2+y3)%3!==0);
+  if ((x2-a)*(y3-y1)===(x3-a)*(y2-y1)) return g_cent2();
   const gx=(a+x2+x3)/3, b=(y1+y2+y3)/3;
   return {
     _dbg:{B:[x2,y2],C:[x3,y3],G:[gx,b]},
     tag:'무게중심에서 미지수 찾기',
+    solFig:planeOf([[a,y1],[x2,y2],[x3,y3]],[
+      {t:'seg',x1:a,y1,x2,y2},{t:'seg',x1:x2,y1:y2,x2:x3,y2:y3},{t:'seg',x1:x3,y1:y3,x2:a,y2:y1},
+      {t:'pt',x:a,y:y1,label:'A'},{t:'pt',x:x2,y:y2,label:'B'},{t:'pt',x:x3,y:y3,label:'C'},
+      {t:'pt',x:gx,y:b,label:'G',color:'#e5484d'}]),
     q:'세 점 A(<i>a</i>, '+y1+'), B'+P(x2,y2)+', C'+P(x3,y3)+' 를 꼭짓점으로 하는 삼각형 ABC 의 무게중심의 좌표가 ('+gx+', <i>b</i>) 일 때, 상수 <i>a</i>, <i>b</i> 의 값을 구하시오.',
     hint:'무게중심의 '+X+'좌표 = 세 '+X+'좌표의 합 ÷ 3. 이 식을 <i>a</i> 에 대해 풉니다.',
     fields:[{label:'a 의 값',ans:[String(a)]},{label:'b 의 값',ans:[String(b)]}],
@@ -594,7 +616,8 @@ function g_perp2(){
   const n=R(-5,5);
   let x1,y1,m2n,m2d,nn;
   if(kind==='평행'){
-    x1=R(-5,5); y1=R(-6,6); m2n=m; m2d=1; nn=y1-m*x1;
+    do { x1=R(-5,5); y1=R(-6,6); nn=y1-m*x1; } while (nn===n);
+    m2n=m; m2d=1;
   }else{
     /* 수직인 직선의 기울기는 −1/m. x좌표를 m 의 배수로 잡아야 y절편이 정수가 된다 */
     const t=RZ(-3,3); x1=m*t; y1=R(-6,6); m2n=-1; m2d=m; nn=y1+t;
@@ -620,6 +643,12 @@ function g_perp2(){
 }
 
 /* ───── 7. 점과 직선 사이의 거리 ───── */
+function distanceFigure(p,q,a,b,c,showFoot) {
+  const t=(a*p+b*q+c)/(a*a+b*b), x=p-a*t, y=q-b*t;
+  const items=[{t:'line',a,b,c,color:'#536580'},{t:'pt',x:p,y:q,label:'P'}];
+  if(showFoot) items.push({t:'seg',x1:p,y1:q,x2:x,y2:y,dash:true,color:'#b54709'},{t:'pt',x,y,label:'H',color:'#b54709'});
+  return planeOf([[p,q],[x,y]],items,2);
+}
 function g_pd1(){
   const ab=pick([[3,4],[4,3],[3,-4],[-3,4],[4,-3],[-4,3],[6,8],[8,6],[6,-8],[-8,6]]);
   const a=ab[0], b=ab[1], hyp=Math.round(Math.sqrt(a*a+b*b));
@@ -630,14 +659,15 @@ function g_pd1(){
     _dbg:{pt:[p,q],L:[a,b,c]},
     tag:'점과 직선 사이의 거리',
     q:'점 '+P(p,q)+' '+j_gwa(q)+' 직선 <b>'+lineGen(a,b,c)+'</b> 사이의 거리를 구하시오.',
-    fig: planeOf([[p,q]],[{t:'line',a:a,b:b,c:c,color:'#9aa4b2'},{t:'pt',x:p,y:q,label:'P'}],2),
+    fig: distanceFigure(p,q,a,b,c,false),
+    solFig: distanceFigure(p,q,a,b,c,true),
     hint:'<i>d</i> = <span class="fr"><span class="nu">| 직선의 식에 '+X+', '+Y+' 좌표를 대입한 값 |</span><span>'+sqh('계수의 제곱의 합')+'</span></span> — 분모는 <i>a</i>²+<i>b</i>² 의 제곱근입니다.',
     fields:[{label:'거리 d',ans:[String(k)]}],
     sol:[
       '분자 : | '+N(a)+'×'+par(p)+(b<0?' − ':' + ')+Math.abs(b)+'×'+par(q)+sg(c)+' | = | '+N(a*p)+sg(b*q)+sg(c)+' | = '+Math.abs(a*p+b*q+c),
       '분모 : '+sqh('('+a+')² + ('+b+')²')+' = '+sqh(a*a+b*b)+' = '+hyp,
       '<i>d</i> = '+Math.abs(a*p+b*q+c)+' ÷ '+hyp+' = <b>'+k+'</b>',
-      '절댓값을 씌우므로 거리는 항상 0 이상입니다.'
+      'H는 점 P에서 직선에 내린 수선의 발입니다. 거리는 선분 PH의 길이이므로 음수가 될 수 없습니다.'
     ]
   };
 }
@@ -659,7 +689,8 @@ function g_pd2(){
     _dbg:{pt:[p,q],L:[A,B,C]},
     tag:'기울기 꼴 직선과의 거리',
     q:'점 '+P(p,q)+' '+j_gwa(q)+' 직선 <b>'+lineMN([mn,md],t)+'</b> 사이의 거리를 구하시오.',
-    fig: planeOf([[p,q]],[{t:'line',a:A,b:B,c:C,color:'#9aa4b2'},{t:'pt',x:p,y:q,label:'P'}],2),
+    fig: distanceFigure(p,q,A,B,C,false),
+    solFig: distanceFigure(p,q,A,B,C,true),
     hint:'거리 공식은 <b><i>ax</i> + <i>by</i> + <i>c</i> = 0 꼴</b>에서만 쓸 수 있습니다. 먼저 이항하고 분모를 없애 정수 계수로 고치세요.',
     fields:[{label:'거리 d',ans:[frs(num,5)]}],
     sol:[
@@ -668,7 +699,7 @@ function g_pd2(){
            : '모두 좌변으로 이항하면 <b>'+lineGen(A,B,C)+'</b>'),
       '분자 : | '+N(A)+'×'+par(p)+(B<0?' − ':' + ')+Math.abs(B)+'×'+par(q)+sg(C)+' | = | '+N(A*p)+sg(B*q)+sg(C)+' | = '+num,
       '분모 : '+sqh('('+A+')² + ('+B+')²')+' = '+sqh(A*A+B*B)+' = 5',
-      '<i>d</i> = '+num+' ÷ 5 = <b>'+frs(num,5)+'</b>'
+      '<i>d</i> = '+num+' ÷ 5 = <b>'+frs(num,5)+'</b>. 그림에서 H는 점 P에서 직선에 내린 수선의 발입니다.'
     ]
   };
 }
@@ -842,12 +873,13 @@ function flipDir(d){ return d==='>' ? '<' : '>'; }
 function fac(v){ return '('+X+(v>=0? ' − '+v : ' + '+(-v))+')'; }
 /* 수직선 그림 — inside 면 두 수 사이, 아니면 두 수의 바깥 */
 function numline(lo,hi,inside){
-  const a=lo-3, b=hi+3, u=Math.max(13,Math.min(30,Math.floor(300/(b-a))));
+  const tick=Math.max(1,Math.ceil((hi-lo)/10));
+  const a=lo-2*tick, b=hi+2*tick, u=Math.min(30,290/(b-a));
   const pad=20, w=(b-a)*u+pad*2, h=56, y=30;
   const px=x=>pad+(x-a)*u;
   let s='<svg class="plane" viewBox="0 0 '+w+' '+h+'" width="'+w+'" role="img">';
   s+='<line x1="'+pad+'" y1="'+y+'" x2="'+(w-pad)+'" y2="'+y+'" stroke="#9aa4b2" stroke-width="1.4"/>';
-  for(let x=Math.ceil(a);x<=b;x++) s+='<line x1="'+px(x)+'" y1="'+(y-4)+'" x2="'+px(x)+'" y2="'+(y+4)+'" stroke="#d5dae2"/>';
+  for(let x=Math.ceil(a/tick)*tick;x<=b;x+=tick) s+='<line x1="'+px(x)+'" y1="'+(y-4)+'" x2="'+px(x)+'" y2="'+(y+4)+'" stroke="#d5dae2"/>';
   if(inside) s+='<line x1="'+px(lo)+'" y1="'+y+'" x2="'+px(hi)+'" y2="'+y+'" stroke="#2563eb" stroke-width="4.5"/>';
   else{
     s+='<line x1="'+pad+'" y1="'+y+'" x2="'+px(lo)+'" y2="'+y+'" stroke="#2563eb" stroke-width="4.5"/>';
@@ -961,7 +993,7 @@ function g_ineq3(){
       (inside? '절댓값이 '+k+' 보다 <b>작다</b> → 안쪽 값입니다. −'+k+' &lt; '+body+' &lt; '+k
              : '절댓값이 '+k+' 보다 <b>크다</b> → 바깥쪽 값입니다. '+body+' &lt; −'+k+' 또는 '+k+' &lt; '+body),
       (c===0? '이미 '+X+' 만 남았습니다.'
-            : '각 변에 '+(c>0? c+' '+j_eul(c)+' 더하면' : '서 '+(-c)+' '+j_eul(-c)+' 빼면')+' '+X+' 만 남습니다.'),
+            : (c>0? '각 변에 '+c+j_eul(c)+' 더하면' : '각 변에서 '+(-c)+j_eul(-c)+' 빼면')+' '+X+' 만 남습니다.'),
       '답 : <b>'+(inside? N(lo)+' &lt; '+X+' &lt; '+N(hi)
                         : X+' &lt; '+N(lo)+' 또는 '+N(hi)+' &lt; '+X)+'</b>'
     ]
@@ -1016,11 +1048,11 @@ function g_cl1(){
         +'그 방정식의 실근의 개수가 곧 교점의 개수이고, 실근의 개수는 판별식의 <b>부호</b>로 압니다.',
     fields:[{label:'판별식 D 의 값',ans:[String(D)]},
             {label:'교점의 개수',type:'select',opts:['0','1','2'],ans:[String(cnt)]}],
-    solFig: planeOf([[-r-1,-r-1],[r+1,r+1]],[{t:'circle',cx:0,cy:0,r:r},{t:'line',a:m,b:-1,c:n,color:'#e5484d'}],1),
+    solFig: planeOf([[-r-1,-r-1],[r+1,r+1],[-m*n/(1+m*m),n/(1+m*m)]],[{t:'circle',cx:0,cy:0,r:r},{t:'line',a:m,b:-1,c:n,color:'#e5484d'}],1),
     sol:[
       '원의 식 '+X+'² + '+Y+'² = '+(r*r)+' 에 '+lineMN(m,n)+' 을 대입합니다.',
       ''+X+'² + ('+rhsOf(m,n)+')² = '+(r*r)+' → 전개하여 정리하면 <b>'+term(a1,X+'²')+sterm(b1,X)+(c1!==0?sg(c1):'')+' = 0</b>',
-      '<i>D</i> = '+par(b1)+'² − 4 × '+a1+' × '+par(c1)+' = '+N(b1*b1)+' − '+N(4*a1*c1)+' = <b>'+N(D)+'</b>',
+      '<i>D</i> = '+par(b1)+'² − 4 × '+a1+' × '+par(c1)+' = '+N(b1*b1)+' − '+par(4*a1*c1)+' = <b>'+N(D)+'</b>',
       '<i>D</i> '+(D>0?'&gt; 0':(D===0?'= 0':'&lt; 0'))+' 이므로 <b>'+verdict+'</b> — 교점은 <b>'+cnt+'</b>개입니다.'
     ]
   };
@@ -1043,7 +1075,7 @@ function g_cl2(){
     fields:[{label:'k² 는 A 보다',type:'select',opts:['작다','크다'],ans:['작다']},
             {label:'A 의 값',ans:[String(A)]}],
     sol:[
-      '원의 식에 직선의 식을 대입하면 '+term(1+m*m,X+'²')+(m!==0?' + '+(2*m)+'<i>k</i>'+X:'')+' + <i>k</i>² − '+(r*r)+' = 0',
+      '원의 식에 직선의 식을 대입하면 '+term(1+m*m,X+'²')+sterm(2*m,'<i>k</i>'+X)+' + <i>k</i>² − '+(r*r)+' = 0',
       (m===0? '<i>D</i> = 0² − 4 × 1 × (<i>k</i>² − '+(r*r)+')'
             : '<i>D</i> = ('+(2*m)+'<i>k</i>)² − 4 × '+(1+m*m)+' × (<i>k</i>² − '+(r*r)+')')+' = 4( '+A+' − <i>k</i>² )',
       '서로 다른 두 점에서 만나려면 <i>D</i> &gt; 0 이어야 하므로 '+A+' − <i>k</i>² &gt; 0, 즉 <b><i>k</i>² &lt; '+A+'</b>',
@@ -1073,7 +1105,7 @@ function g_cl3(){
         +'<b><i>d</i> &lt; <i>r</i> 이면 두 점, <i>d</i> = <i>r</i> 이면 접하고, <i>d</i> &gt; <i>r</i> 이면 만나지 않습니다.</b>',
     fields:[{label:'거리 d',ans:[String(d)]},{label:'반지름 r',ans:[String(r)]},
             {label:'교점의 개수',type:'select',opts:['0','1','2'],ans:[String(cnt)]}],
-    solFig: planeOf([[p-r-1,q-r-1],[p+r+1,q+r+1]],[{t:'circle',cx:p,cy:q,r:r},
+    solFig: planeOf([[p-r-1,q-r-1],[p+r+1,q+r+1],[p-a*d/hyp,q-b*d/hyp]],[{t:'circle',cx:p,cy:q,r:r},
               {t:'pt',x:p,y:q,label:'중심'},{t:'line',a:a,b:b,c:c,color:'#e5484d'}],1),
     sol:[
       '원의 중심은 '+P(p,q)+', 반지름은 <b>'+r+'</b> 입니다.',
@@ -1152,16 +1184,16 @@ function g_deg1(){
     tag:'차수로 도형 알아보기',
     q:'다음 방정식이 나타내는 도형은 무엇인가?<br><b>'+eq+'</b>',
     hint:''+X+' 에 대한 차수와 '+Y+' 에 대한 차수를 각각 세어 봅니다. '
-       +'두 문자가 모두 2차인지, 모두 1차인지, 한쪽만 2차인지에 따라 도형이 달라집니다.',
+       +'제곱항의 계수와 두 문자의 곱이 있는지도 살피세요.',
     fields:[{label:'x 에 대한 차수',ans:[deg[0]]},
             {label:'y 에 대한 차수',ans:[deg[1]]},
             {label:'나타내는 도형',type:'select',opts:['원','직선','포물선'],ans:[shape]}],
     sol:[
       ''+X+' 의 차수는 '+deg[0]+', '+Y+' 의 차수는 '+deg[1]+' 입니다.',
-      (kind==='circle' ? '두 문자가 <b>모두 2차</b>이고 계수가 같으므로 <b>원</b>입니다.'
-       : kind==='line' ? '두 문자가 <b>모두 1차</b>이므로 <b>직선</b>입니다.'
-       : '한 문자만 2차이고 다른 문자는 1차이므로 <b>포물선</b>입니다.'),
-      '<b>정리</b> — 모두 2차면 원, 모두 1차면 직선, 한쪽만 2차면 포물선입니다.'
+      (kind==='circle' ? '두 제곱항의 계수가 같고 우변이 양수인 <b>x² + y² = '+c+'</b> 꼴이므로 중심이 원점인 원입니다.'
+       : kind==='line' ? '두 문자의 곱이나 제곱이 없는 일차방정식이므로 <b>직선</b>입니다.'
+       : '<b>y = '+c+' − x²</b>로 정리되므로 아래로 열린 포물선입니다.'),
+      '<b>주의</b> — 차수만 보고 도형을 정할 수는 없습니다. 예를 들어 4x² + y² = 4는 제곱항의 계수가 달라 원이 아닙니다.'
     ]
   };
 }
@@ -1462,7 +1494,7 @@ const TOPICS = [
   <div class="fx"><b>직선의 방정식 세 가지 모양</b><br>
   ① 기울기 <i>m</i>, ${Y}절편 <i>n</i> : ${Y} = <i>mx</i> + <i>n</i><br>
   ② 기울기 <i>m</i>, 점 (<i>x</i><sub>1</sub>, <i>y</i><sub>1</sub>) 을 지남 : ${Y} − <i>y</i><sub>1</sub> = <i>m</i>(${X} − <i>x</i><sub>1</sub>)<br>
-  ③ 두 점을 지남 : 기울기 = <span class="fr"><span class="nu"><i>y</i><sub>2</sub> − <i>y</i><sub>1</sub></span><span><i>x</i><sub>2</sub> − <i>x</i><sub>1</sub></span></span> 를 구한 뒤 ②를 씀</div>
+  ③ 두 점의 x좌표가 다를 때, 기울기 = <span class="fr"><span class="nu"><i>y</i><sub>2</sub> − <i>y</i><sub>1</sub></span><span><i>x</i><sub>2</sub> − <i>x</i><sub>1</sub></span></span> 를 구한 뒤 ②를 씀<br>④ 서로 다른 두 점의 x좌표가 같으면 x = <i>x</i><sub>1</sub>입니다. 기울기는 정의되지 않습니다.</div>
   <p><span class="kw">기울기란</span> <span class="fr"><span class="nu">Δ${Y}</span><span>Δ${X}</span></span> =
   <span class="fr"><span class="nu">세로로 간 칸</span><span>가로로 간 칸</span></span>.
   오른쪽으로 1칸 갈 때 위로 몇 칸 오르는가를 나타냅니다. 기울기가 음수면 내려갑니다.</p>
@@ -1477,10 +1509,10 @@ const TOPICS = [
 { id:'perp', unit:2, unitName:'Ⅰ-2 직선의 방정식', name:'두 직선의 평행과 수직', pages:'자습 04차시',
   desc:'기울기가 같다 / 곱이 −1', gens:[g_perp1,g_perp2], concept:`
   <div class="fx"><b>두 직선 ${Y} = <i>mx</i> + <i>n</i> 과 ${Y} = <i>m</i>′${X} + <i>n</i>′ 에 대하여</b><br>
-  평행 ⟺ <i>m</i> = <i>m</i>′ (기울기가 같고 ${Y}절편은 다름)<br>
+  평행 ⟺ <i>m</i> = <i>m</i>′ 이고 <i>n</i> ≠ <i>n</i>′ (절편까지 같으면 일치)<br>
   수직 ⟺ <i>m</i> × <i>m</i>′ = −1 &nbsp;→&nbsp; <i>m</i>′ = − <span class="fr"><span class="nu">1</span><span><i>m</i></span></span></div>
-  <p><span class="kw">수직 기울기 만드는 법</span> <b>부호를 바꾸고 뒤집는다.</b>
-  2 → −1/2, −3 → 1/3, 3/4 → −4/3.</p>
+  <p><span class="kw">수직인 직선의 기울기 구하기</span> <b>부호를 바꾸고 뒤집는다.</b>
+  2 → −1/2, −3 → 1/3, 3/4 → −4/3. 수평선에 수직인 직선의 식은 x = 상수입니다.</p>
   ${planeOf([[-4,-4],[4,4]],[
      {t:'line',a:2,b:-1,c:1,color:'#2563eb'},
      {t:'line',a:2,b:-1,c:-3,color:'#12a150',dash:true},
@@ -1564,7 +1596,7 @@ const TOPICS = [
 
 { id:'ineq', unit:4, unitName:'Ⅰ-3 원과 직선의 위치관계', name:'부등식 3종 세트 (준비학습)', pages:'자습 09차시',
   desc:'일차 · 이차 · 절댓값', gens:[g_ineq1,g_ineq2,g_ineq3], concept:`
-  <p>원과 직선 문제는 마지막에 늘 <b>부등식</b>으로 끝납니다. 먼저 세 가지 부등식을 손에 익힙니다.</p>
+  <p>원과 직선이 두 점에서 만나는 조건은 <b>부등식</b>으로 나타낼 수 있습니다. 먼저 세 가지 부등식을 손에 익힙니다.</p>
   <div class="fx"><b>① 일차부등식</b> — 끼리끼리 모으고 나눈다<br>
   ${X} 항은 왼쪽, 숫자는 오른쪽으로 모은 뒤 ${X} 의 계수로 양변을 나눕니다.<br>
   <b>⚠ 음수로 나누면 부등호가 뒤집힙니다.</b> −3${X} &gt; 6 → ${X} &lt; −2</div>
@@ -1645,10 +1677,10 @@ const TOPICS = [
   <li><b>원</b>을 옮기면 <b>중심만</b> 옮겨지고 <b>반지름은 그대로</b>입니다.</li>
   <li><b>직선</b>을 옮기면 <b>기울기는 그대로</b>이고 ${Y}절편만 바뀝니다.</li>
   </ul></div>
-  <div class="fx"><b>방정식의 차수로 도형 알아보기</b><br>
-  ${X}² + ${Y}² = 9 → 둘 다 2차 → <b>원</b><br>
-  ${X} + ${Y} = 9 → 둘 다 1차 → <b>직선</b><br>
-  ${X}² + ${Y} = 9 → ${X}만 2차 → <b>포물선</b></div>` },
+  <div class="fx"><b>방정식의 모양으로 도형 알아보기</b><br>
+  ${X}² + ${Y}² = 9 → 두 제곱항의 계수가 같고 우변이 9 → <b>원</b><br>
+  ${X} + ${Y} = 9 → 두 문자의 합이 일정한 일차식 → <b>직선</b><br>
+  ${X}² + ${Y} = 9 → ${X}의 제곱항을 오른쪽으로 이항하면 아래로 열린 그래프 → <b>포물선</b></div>` },
 
 { id:'sym', unit:5, unitName:'Ⅰ-4 도형의 이동', name:'대칭이동', pages:'자습 12차시',
   desc:'뒤집기 — 부호를 바꾸거나 자리를 바꾸거나', gens:[g_sym1,g_sym2,g_sym3,g_sym4], concept:`
